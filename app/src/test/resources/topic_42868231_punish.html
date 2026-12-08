@@ -1,0 +1,757 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta http-equiv='Content-Type' content='text/html; charset=GBK'>
+<meta name='apple-itunes-app' content='app-id=1662787685'/>
+<meta name='renderer' content='webkit|ie-stand|ie-comp'>
+<meta http-equiv='X-UA-Compatible' content='IE=edge; IE=11; IE=10; IE=9; IE=8'>
+<meta http-equiv='Cache-Control' content='no-transform'>
+<meta name='format-detection' content='telephone=no'/>
+<meta name='description' content=''>
+<meta name='keywords' content='魔兽资讯,魔兽蓝推,暴雪蓝贴,德拉诺之王,WOD,魔兽世界6.0,熊猫人之谜,魔兽世界论坛,魔兽世界中文网,魔兽官网,艾泽拉斯国家地理,NGA论坛,怀旧服,魔兽世界,魔兽世界怀旧服,WOW,WOW怀旧服,60级,warcraft,world of warcraft,魔兽,经典旧世'><title>[插件周报] Raid icons 团队标记材质、ElvUI LoginScreen and CharacterSelectGlues 登录界面材质、Clean Icons - Thin 纤细方框图标 NGA玩家社区</title>
+<script type='text/javascript'>
+//loadscriptstart
+var __CURRENT_UID = parseInt('36071014',10),
+__NOW = 1796368842,
+__CURRENT_UNAME = '明天见（MTJ）',
+__CACHE_PATH = './data/bbscache',
+__MISC_COOKIE_NAME = 'bbsmisccookies',
+
+__CURRENT_FID=200,
+__CURRENT_F_BIT=104,
+__CURRENT_TID=42868231,
+__CURRENT_STID=0,
+__CURRENT_AUTHORID=0,
+__CURRENT_OPT=0,
+__CURRENT_PAGE=1,
+__CURRENT_GFID=2,
+__CURRENT_PAGE_POSTS=15,
+__CHARSET = 'GBK';
+
+var __GP = {
+_b:{//C::_GB~
+admin : 1,
+'super' : 2,
+greater : 4,
+superlesser : 8,
+lesser : 16,
+normal : 32,
+topic : 64,
+reply : 128,
+vote : 256,
+comment : 512,
+search : 524288,
+voteBet : 1048576,
+staff : 2097152,
+secact :33554432,
+secview:8388608,
+secviews:16777216,
+ubStaff:2097152,
+ubSecAct:33554432,
+ubSecView:8388608,
+ubSecViewS:16777216
+},
+_ub:{//C::_UB~
+ubMod:4,
+ubExA:128,
+ubExASucc:256
+},
+_n:null,
+init:function(gbit,adck,rvrc,act,ubit,llog,gid){
+	this._n = {
+		_bit:gbit,
+		admincheck:adck,
+		rvrc:rvrc,
+		active:act,
+		userBit:ubit,
+		groupId:gid
+		}
+	this.loginlog = llog
+	for(var k in this._n){
+		this[k] = this._n[k]|0
+		if(!this[k])this[k]=0
+		}
+	for(var k in this._b)
+		this[k] = this._b[k]&this._bit ? 1 : 0
+	for(var k in this._ub)
+		this[k] = this._ub[k]&this.userBit ? 1 : 0
+	}
+}//ce
+
+__GP.init('362720','','30','4','135529024','','73')
+//loadscriptend
+var _NotLoad178NavAll=1,
+ngaAds=[]
+ngaAds.location = location
+
+var __IMG_BASE = 'http://img4.nga.cn',
+__IMGPATH = 'http://img4.nga.cn/ngabbs',
+__IMG_STYLE = 'http://img4.nga.cn/ngabbs/nga_classic',
+__COMMONRES_PATH = 'http://img4.nga.cn/common_res',
+__BBSURL = location.protocol+'//bbs.nga.cn',
+__CKDOMAIN = 'bbs.nga.cn',
+__LASTDOMAIN = '',
+__ATTACH_BASE = 'https://img8.nga.cn',
+__ATTACH_BASE_UPLOAD = 'img8.nga.cn',
+__ATTACH_BASE_UPLOAD_SEC = 'img8.nga.cn',
+__ATTACH_BASE_VIEW = 'img.nga.cn',
+__ATTACH_BASE_VIEW_SEC = 'img.nga.cn',
+__AVATAR_BASE_VIEW = 'img.nga.cn/avatars/2002',
+__USERFILE_BASE_VIEW = 'user-file.nga.cn',
+__RES_BASE = 'img4.nga.cn',
+__RES_BASE_SEC = 'img4.nga.cn',
+__DSBASE = 'http://g1.tagtic.cn/v1/xingyou/c' 
+if(location.protocol=='https:'){
+	;(function(){var i=0,a=arguments
+		for(;i<a.length;i++)
+			this[a[i]]=this[a[i]].replace(/^https?:\/\/[^\/]+/,'https://img4.nga.cn')
+		})('__IMG_BASE','__IMGPATH','__IMG_STYLE','__COMMONRES_PATH');
+	__DSBASE = __DSBASE.replace(/^http:/,'https:')
+	}
+var __RES_STYLE=__IMG_STYLE, __STYLE = [
+
+ ["default",__IMG_STYLE+"/css_default.css?7892839",__IMG_STYLE+"/js_color.js?7892839"]
+,["teal",__IMG_STYLE+"/css_default1.css?7892839",__IMG_STYLE+"/js_color1.js?7892839"]
+,["purp",__IMG_STYLE+"/css_default2.css?7892839",__IMG_STYLE+"/js_color2.js?7892839"]
+,["dark",__IMG_STYLE+"/css_default3.css?7892840",__IMG_STYLE+"/js_color3.js?7892840"]
+
+],
+__SCRIPTS={
+
+ "lib":__COMMONRES_PATH+"/js_commonLib.js?120870"
+,"common":__COMMONRES_PATH+"/js_commonui.js?5871374"
+,"forum":__COMMONRES_PATH+"/js_forum.js?3046642"
+,"commonSpec":__RES_STYLE+"/js_default.js?9965017"
+,"bbscode":__COMMONRES_PATH+"/js_bbscode_core.js?1342409"
+,"bbscodeSpec":__RES_STYLE+"/js_bbscode_smiles.js?2966394"
+,"post":__COMMONRES_PATH+"/js_postfunc_v2.js?3046646"
+,"mainMenu":__COMMONRES_PATH+"/js_mainMenu.js?110865"
+,"customBg":__RES_STYLE+"/js_customBg.js?111117"
+,"dsList":__RES_STYLE+"/js_dslist_default.js?1204862"
+,"dsCommon":__COMMONRES_PATH+"/js_dscommon.js?1204492"
+,"dsid_bbs_ads24":__DSBASE+"/715.js?"
+,"dsid_bbs_ads22":__DSBASE+"/718.js?"
+,"dsid_bbs_ads12":__DSBASE+"/778.js?"
+,"dsid_bbs_ads1":__DSBASE+"/714.js?"
+,"combine":__IMG_BASE+"/proxy/cache_attach/js_combine_data.js?"+Math.floor(__NOW/300)
+,"dsid_bbs_ads44":__DSBASE+"/6001.js?"
+,"dsid_bbs_ads45":__DSBASE+"/6002.js?"
+,"dsid_bbs_ads46":__DSBASE+"/200810.js?"
+,"dsid_bbs_ads47":__DSBASE+"/200811.js?"
+,"dsid_bbs_ads49":__DSBASE+"/200809.js?"
+,"dsid_bbs_ads50":__DSBASE+"/200808.js?"
+,"dsid_bbs_ads51":__DSBASE+"/200807.js?"
+,"notification":__COMMONRES_PATH+"/js_notification.js?8605179"
+,"md5":__COMMONRES_PATH+"/js_md5.js?140335"
+,"admin":__COMMONRES_PATH+"/js_admin.js?8605188"
+,"d3ItemSelect":__COMMONRES_PATH+"/js_d3_item_select.js?120649"
+,"iframeRead2":__COMMONRES_PATH+"/js_iframeRead.js?130145"
+,"loaderRead":__COMMONRES_PATH+"/js_box.js?8605186"
+,"userItem":__COMMONRES_PATH+"/js_userItem.js?131058"
+,"highlighter":__COMMONRES_PATH+"/js_highlighter.js?140332"
+,"armory":__RES_STYLE+"/js_armory.js?120685"
+,"read":__COMMONRES_PATH+"/js_read.js?3587966"
+,"message":__COMMONRES_PATH+"/js_message.js?121102"
+,"userScript":__RES_STYLE+"/js_userScript.js?131027"
+,"quoteTo":__COMMONRES_PATH+"/js_quote_to.js?432463"
+,"ucp":__COMMONRES_PATH+"/js_ucp.js?121176"
+,"imgEdit":__COMMONRES_PATH+"/js_imageEdit.js?121027"
+,"bbscodeMd":__COMMONRES_PATH+"/js_bbscode_md.js?120439"
+,"ubbeditor":__COMMONRES_PATH+"/ubbeditor_v2/index.html?v=1.08"
+,"service":"/js_service.js?778549"
+,"jsDebug":"http://127.0.0.1/jsDebug.js?"
+,"stat":"https://bdtj.tagtic.cn/bi-sdk.1.2.1.js?635574"
+,"dsCommonG":"https://g1.tagtic.cn/g.js?"
+,"aipi":__COMMONRES_PATH+"/js_aipi.js?123613"
+
+,rand:637858
+}
+;(function(){
+var T=__SCRIPTS,ev,h,tor=function(f){setTimeout(f)}
+T.lg={}
+T.loading=0
+T.lo={}
+T.cl=[]
+T.load = function(s,f,c,y){
+var x = (!(y&1)||!h)?document.createElement('script'):''
+if(!h){ev=('readyState' in x)?'onreadystatechange':'onload'
+	h=document.getElementsByTagName('head')[0]}
+if(s.charAt(0)=='/'||s.substr(0,4)=='http'){
+	var k='s_'+Math.random()
+	this[k] = s
+	s=k}
+else if(!this[s]||this.src(s))
+	return
+if(f)this.cl[s]=f
+if((y&2)==0){
+	this.loading++
+	this.lg[this[s]]=(this.lg[this[s]]|0)+1
+	}
+if(y&1)
+	document.write('<script src="'+this[s]+'" type="text/javascr'+'ipt" '+ev+'="__SCRIPTS.ol(this,\''+s+'\')" onerror="__SCRIPTS.oe(this,event)" '+(c?'charset="'+c+'"':'')+'></scr'+'ipt>')
+else{x.src=this[s]
+	x.type='text/javascript'
+	if(c)x.charset=c
+	x[ev]=function(){__SCRIPTS.ol(this,s)}
+	x.onerror=function(e){__SCRIPTS.oe(this,e)}
+	h.insertBefore(x,h.firstChild)}
+}//
+T.src = function(s){}//
+T.asyncLoad = function(){var a=arguments, x=a.length,y
+if(typeof a[x-1]=='number')y=a[--x]
+for(var i=0;i<x;i++){if(a[i]){this.load(a[i],typeof a[i+1]=='function'?a[++i]:0,0,y)}}
+}//
+T.el=function(e){console.log(e)}//
+T.syncLoad = function(){var a=arguments;a[a.length]=(a[a.length]|0)|1;a.length++;T.asyncLoad.apply(this,a)}//
+T.oe=function(o,e){this.el(o.src+' load error');if(this.loading>0){
+	this.loading--
+	//this.lg[o.src]--
+	}
+}//
+T.ol=function(o,n){
+if(ev!='onload'){var r=o.readyState
+	if (r && r!='loaded' && r!='complete')return}
+this.lo[n]=1
+if(this.loading>0){
+	this.loading--
+	this.lg[o.src]--
+	}
+if(this.cl[n])tor(this.cl[n])
+if(this.loading<1){while(this.cl.length)tor(this.cl.shift())}
+}//
+T.wload=function(f){if(this.loading<1)return f();this.cl.push(f)}//
+})();
+
+
+</script>
+<script type='text/javascript'>
+var tmp = 2
+tmp |= (__GP.lesser||__GP.ubMod)?1:0
+if(tmp && window.localStorage)
+	ngaAds.wait=[]
+__SCRIPTS.syncLoad('lib','dsList','combine','dsCommon','md5','common','forum', (tmp&1)?'admin':'' , (tmp&3)? 'loaderRead':'')
+</script>
+<script type='text/javascript'>
+__COOKIE.init(__CKDOMAIN,'/','bbsmisccookies')
+__SETTING.init(0)
+</script>
+<script type='text/javascript'>
+__SCRIPTS.syncLoad('commonSpec','bbscode','bbscodeSpec','mainMenu','customBg','post')
+</script>
+<script type='text/javascript'></script>
+</head>
+<body>
+<div class='clear minWidthSpacer' id='minWidthSpacer'></div>
+<div id='mmc'>
+<script type='text/javascript'>
+commonui.ifuserscript()
+commonui.initAfterBody()
+</script>
+
+<div id='mc'>
+<div id='mainmenu'></div>
+<script type='text/javascript'>commonui.mainMenu.init(__CURRENT_UNAME,'','','',__CURRENT_UID);</script>
+
+<h1 id='currentTopicName' class='x'>[插件周报] Raid icons 团队标记材质、ElvUI LoginScreen and CharacterSelectGlues 登录界面材质、Clean Icons - Thin 纤细方框图标</h1>
+<h2 id='currentForumName' class='x'>插件技术综合讨论区</h2>
+<h2 id='currentSetName' class='x'></h2>
+<h2 id='topicAuthorName' class='x'></h2>
+<script type='text/javascript'>
+//loadscriptstart
+__SCRIPTS.syncLoad('read','armory','quoteTo')//loadscriptend
+__CURRENT_FID=parseInt('200')
+__CURRENT_F_BIT=parseInt('104')
+__CURRENT_F_ALLOWREPLY='+p1095,+u1,+w,+r15_-500'
+__CURRENT_TID=42868231
+</script>
+<script type='text/javascript'>
+//userinfostart
+commonui.userInfo.setAll(   {"64104819":{"uid":64104819,"username":"大脚更新bot","credit":1049092,"medal":null,"reputation":null,"groupid":81,"memberid":81,"avatar":null,"yz":4,"site":null,"honor":null,"regdate":1649665330,"mute_time":null,"postnum":117,"rvrc":10,"money":0,"thisvisit":1778530378,"signature":"此论坛 ID 为 178单体插件站 工作人员。<br/>大脚整合插件相关问题请至 [url=https://bbs.nga.cn/thread.php?fid=240]大脚插件版面[/url] 反馈。","nickname":null,"bit_data":1049092 },"35145892":{"uid":35145892,"username":"进击的大丸子","credit":135528448,"medal":null,"reputation":"61_1","groupid":-1,"memberid":39,"avatar":null,"yz":4,"site":null,"honor":null,"regdate":1428418197,"mute_time":null,"postnum":47,"rvrc":10,"money":700,"thisvisit":1795947390,"signature":null,"nickname":null,"bit_data":135528448 },"33879634":{"uid":33879634,"username":"天誡審判","credit":1311232,"medal":null,"reputation":"61_0","groupid":-1,"memberid":39,"avatar":null,"yz":4,"site":null,"honor":null,"regdate":1415489358,"mute_time":null,"postnum":1337,"rvrc":10,"money":1000,"thisvisit":1766847461,"signature":"[b]巨婴共同特点就是伸手不成就满口仁义道德，插件区尤甚[/b]<br/><br/>[collapse=论坛上的奇行种]<br/>不要害得大家没插件用[url]/read.php?tid=43569268&amp;page=27[/url]<br/>我就要饭怎么著吧[url]/read.php?tid=43548950[/url]<br/>傻逼垃圾 [url]/read.php?tid=42696712[/url]<br/>太复杂了 [url]/read.php?tid=45080742[/url]<br/>浑身上下嘴最硬 [url]/read.php?tid=42383395[/url]<br/>小孩不要装逼 nc却能发帖 [url]/read.php?tid=41618657[/url]<br/>咋了？图也是太长不看么？[url]/read.php?tid=42198779[/url]<br/>这个那个通灵大赛 [url]/read.php?tid=42383395[/url]<br/>急需通灵服务 (1) [url]/read.php?tid=41717060[/url] (2) [url]/read.php?tid=41512925[/url]<br/>别告诉我你管血条叫做姓名板[url]/read.php?tid=26223640[/url]<br/>不会通灵不要说话 [url]/read.php?tid=36094328[/url]<br/>计画通！ [url]/read.php?tid=41366761[/url]<br/>破玩意儿 [url]/read.php?tid=41592804[/url]<br/>闭肛 [url]/read.php?tid=27873967[/url]<br/>阴阳人赶紧滚 [url]/read.php?tid=27762040[/url]<br/>懂？[url]/read.php?tid=26086523[/url]<br/>恶臭 [url]/read.php?tid=41360308[/url]<br/>不耻下问[url]/read.php?tid=25461302[/url]<br/>果然没人会= =[url]/read.php?tid=21313891[/url]<br/>没有知道的吗？[url]/read.php?tid=21727804[/url]<br/>巨婴现场演示 [url]/read.php?tid=41457833[/url]<br/>高端博士[url]/read.php?tid=20083710&amp;authorid=61657923[/url]<br/>啥都不懂的人最懂伸手[url]/read.php?tid=18725849[/url]<br/>指出问题即为秀优越[url]/read.php?tid=18707770[/url]<br/>我要求你伺候是看得起你，你要求我尊重是没有温良恭俭让[url]/read.php?tid=18550207[/url]<br/>不止云游戏，还能云插件[url]/read.php?tid=18535681[/url]<br/>我不懂但肯定很简单[url]/read.php?tid=18550217[/url]<br/>丢光盘等于丢源码[url]/read.php?tid=18535543&amp;authorid=41719243[/url]<br/>反正都是主[url]/read.php?tid=18528896[/url]<br/>狗吠火车[url]/read.php?tid=18503752[/url]、[url]/read.php?tid=18445272[/url]<br/>不解释[url]/read.php?tid=18220817[/url]<br/>复读机[url]/read.php?tid=18321155&amp;authorid=659915[/url]<br/>很难么？[url]/read.php?tid=18464538[/url]<br/>沙雕DBM[url]/read.php?tid=22176891[/url]<br/>我觉得是什么病就是[url]/read.php?tid=22211031[/url]<br/>我低端我自豪[url]/read.php?tid=5483616&amp;page=582[/url]<br/>简单点[url]/read.php?tid=18856497[/url]<br/>[/collapse]","nickname":null,"bit_data":1311232 },"60745680":{"uid":60745680,"username":"暗影锋刄","credit":135528448,"medal":null,"reputation":null,"groupid":-1,"memberid":39,"avatar":"https://img.nga.cn/avatars/2002/7d0/9ee/003/60745680_0.jpg?13","yz":4,"site":null,"honor":null,"regdate":1566043227,"mute_time":null,"postnum":79,"rvrc":10,"money":0,"thisvisit":1796141386,"signature":"Max","nickname":null,"bit_data":135528448 },"60265807":{"uid":60265807,"username":"yellow11223","credit":1311232,"medal":null,"reputation":null,"groupid":-1,"memberid":39,"avatar":"https://img.nga.cn/avatars/2002/54f/979/003/60265807_0.jpg?22","yz":4,"site":null,"honor":null,"regdate":1551173938,"mute_time":null,"postnum":239,"rvrc":10,"money":0,"thisvisit":1756469407,"signature":null,"nickname":null,"bit_data":1311232 },"66036713":{"uid":66036713,"username":"庄大鱼","credit":135536641,"medal":null,"reputation":"61_1,14_30","groupid":-1,"memberid":39,"avatar":"https://img.nga.cn/avatars/2002/3e9/efa/003/66036713_0.jpg?62","yz":4,"site":null,"honor":null,"regdate":1722255835,"mute_time":null,"postnum":282,"rvrc":10,"money":100,"thisvisit":1786182608,"signature":null,"nickname":null,"bit_data":135536641,"remark":{"34318":{"0":34318,"1":1,"2":1793053899,"3":2,"4":"sv	wow_mainline	rl	金色平原	re	the-golden-plains	ch	莊大魚零壹號	rc	人类	cl	战士	fa	联盟	tl		av	37710	it	249	mh	0	gd	MALE	ci	wa	" } } },"63649689":{"uid":63649689,"username":"yxllllll","credit":135536640,"medal":null,"reputation":"61_1","groupid":-1,"memberid":39,"avatar":null,"yz":4,"site":null,"honor":null,"regdate":1633665522,"mute_time":null,"postnum":246,"rvrc":10,"money":200,"thisvisit":1796279311,"signature":null,"nickname":null,"bit_data":135536640 },"62165354":{"uid":62165354,"username":"jiangshihun","credit":135274560,"medal":null,"reputation":"61_7","groupid":-1,"memberid":39,"avatar":"https://img.nga.cn/avatars/2002/16a/b49/003/62165354_0.jpg?93","yz":4,"site":null,"honor":null,"regdate":1589301067,"mute_time":null,"postnum":176,"rvrc":10,"money":700,"thisvisit":1781897292,"signature":null,"nickname":null,"bit_data":135274560,"buffs":{"107":{"0":{"0":1518557,"1":107,"2":62165354,"3":62165354,"4":1739461657,"5":1834069657,"6":5,"7":0 } } } },"448190":{"uid":448190,"username":"sossqsq","credit":135602177,"medal":null,"reputation":"3_-300,61_1","groupid":-1,"memberid":39,"avatar":"https://img.nga.cn/avatars/2002/6be/06d/000/448190_0.jpg?66","yz":4,"site":null,"honor":null,"regdate":1156587911,"mute_time":null,"postnum":238,"rvrc":10,"money":300,"thisvisit":1796279554,"signature":"[cnarmory 影之哀伤  beautylotus]","nickname":null,"bit_data":135602177,"remark":{"90408":{"0":90408,"1":1,"2":1793057518,"3":2,"4":"sv	wow_classic	rl	龙牙	re	dragonfang	ch	锡城	rc	巨魔	cl	法师	fa	部落	tl		av	7550	it	485	mh	0	gd	FEMALE	ci	mg	" } } },"1359486":{"uid":1359486,"username":"hgn1988","credit":135340032,"medal":null,"reputation":"61_0","groupid":-1,"memberid":39,"avatar":null,"yz":4,"site":null,"honor":null,"regdate":1229383806,"mute_time":null,"postnum":59,"rvrc":10,"money":200,"thisvisit":1796366127,"signature":null,"nickname":null,"bit_data":135340032 },"5031835":{"uid":5031835,"username":"sogolstar","credit":169091585,"medal":null,"reputation":"15_15,4_15,16_-300,61_73,-7_45","groupid":-1,"memberid":42,"avatar":"https://img.nga.cn/avatars/2002/79b/4cc/000/5031835_0.jpg?28","yz":4,"site":null,"honor":null,"regdate":1263510075,"mute_time":null,"postnum":3460,"rvrc":-8,"money":23641,"thisvisit":1796363080,"signature":null,"nickname":null,"bit_data":169091585,"remark":{"108047":{"0":108047,"1":1,"2":1792973021,"3":2,"4":"sv	wow_mainline	rl	白银之手	re	silver-hand	ch	冰城王昭君	rc	虚空精灵	cl	牧师	fa	联盟	tl	艾泽拉斯肝王	av	25995	it	327	mh	2821	gd	FEMALE	ci	pt	" } } },"25496277":{"uid":25496277,"username":"Sweet丶Sc","credit":169615361,"medal":null,"reputation":"61_3,69_-150,22_35","groupid":-1,"memberid":39,"avatar":"https://img.nga.cn/avatars/2002/ad5/850/001/25496277_0.jpg?47","yz":4,"site":null,"honor":null,"regdate":1382655940,"mute_time":null,"postnum":1158,"rvrc":5,"money":100,"thisvisit":1796294997,"signature":null,"nickname":null,"bit_data":169615361,"remark":{"49562":{"0":49562,"1":1,"2":1793054524,"3":2,"4":"sv	wow_mainline	rl	凤凰之神	re	alar	ch	元氣彈少爷	rc	暗夜精灵	cl	恶魔猎手	fa	联盟	tl	大米高手	av	19305	it	333	mh	3760	gd	FEMALE	ci	dh	" } } },"__GROUPS":{"81":{"0":"网站工作人员","1":362464,"2":81 },"39":{"0":"学徒","1":98528,"2":39 },"42":{"0":"警告等级1","1":98528,"2":42 } },"__REPUTATIONS":{"15":{"64104819":0,"35145892":0,"33879634":0,"60745680":0,"60265807":0,"66036713":0,"63649689":0,"62165354":0,"448190":0,"1359486":0,"5031835":15,"25496277":0,"0":"地精科技" } } } )
+//userinfoend
+
+__AUTO_TRANS_FID=200
+__SELECTED_FORUM='200'
+commonui.postArg.setDefault(200,0,42868231,64104819,4,"","",",732501,2267076,64104819,","",null,12288,14,1775151419,15)
+//commonui.aE(document,'mouseup',function(e){commonui.quoteTo.hideWindow(e)})
+if(commonui.beforePostProc)commonui.beforePostProc()
+</script>
+
+<div id='m_nav' class='module_wrap'>
+<div class='nav'><a href='/' class='nav_root'>NGA玩家社区</a><span class='nav_spr'>&raquo;</span><a href='/thread.php?fid=200' class='nav_link' data-fb='134217832'>插件技术综合讨论区</a><span class='nav_spr'>&raquo;</span><h1><a href='/read.php?tid=42868231' class='nav_link' data-fb=''>[插件周报] Raid icons 团队标记材质、ElvUI LoginScreen and CharacterSelectGlues 登录界面材质、Clean Icons - Thin 纤细方框图标</a></h1><div class='clear'></div><a id='topNavAnchor'></a>
+</div>
+</div><script type='text/javascript'>commonui.advNav($('m_nav'))</script>
+
+<div id='m_pbtntop' class='module_wrap'>
+<div class='w100'>
+<div class='right_' id='postbtop'><a href='post.php?action=reply&fid=200&tid=42868231'>发表回复</a><script type='text/javascript'>commonui.topicBtn.load($('postbtop'),200,42868231)</script></div><div class='left' name='pageball' id='pagebtop'></div><div class='clear'></div>
+</div>
+</div>
+
+<div id='m_posts' class='module_wrap'>
+<div class='w100' id='m_posts_c'>
+<!--postliststart-->
+
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow0' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo0' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=64104819' id='postauthor0' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer0'><a id='pid0Anchor'></a><a name='l0'></a>
+			<div class='postBtnPos' id='postBtnPos0'></div>
+			<div class='postInfo' id='postInfo0'><span id='postdate0' title='reply time'>2024-12-29 13:15</span></div>
+			<span id='postcontentandsubject0'>
+				<h3 id='postsubject0'>[插件周报] Raid icons 团队标记材质、ElvUI LoginScreen and CharacterSelectGlues 登录界面材质、Clean Icons - Thin 纤细方框图标</h3><br/>
+				<p id='postcontent0' class='postcontent ubbcode'>[quote]往期周报请[url=https://bbs.nga.cn/thread.php?authorid=64104819&amp;order_by=postdatedesc]点击这里查看[/url]。<br/><br/>[b]请善用收藏，在插件区标记、马克、占楼等无意义水会触发禁言。[/b]<br/>请注意：适用版本标示为 &quot;三服通用&quot; 者，代表插件适用多版本。按版本列出的，代表需要下载对应版本，不可通用。<br/><br/>(此ID[size=150%][b]非[/b][/size]大脚整合插件工作人员，大脚整合插件相关问题，请至大脚版面或问答区求助，在本帖无法得到回覆。)[/quote]<br/>[quote][color=red][size=150%]本期介绍的均为材质，可以在大脚插件更新器中，依材质包名字在配置分享页面查找下载。[/size][/color]<br/>[img]./mon_202412/29/5kQkfk-au4hZ2qT3cS15q-il.png[/img]<br/>[size=120%][url=https://bigfoot.178.com/wow/index.html]点击这里下载大脚更新器[/url]；若只要安装单体插件或使用配置分享，忽略大脚整合包安装提示即可。[/size][/quote]<br/>[quote][b][size=150%]Raid icons[/size][/b][h][/h]<br/>功能简介：团队标记材质<br/>适用版本：四服通用 (地心之战、大地的裂变、巫妖王之怒、经典旧世)<br/>下载地址：[url=https://www.wowinterface.com/downloads/info16243-Raidicons.html]WOWInterface[/url][url=https://wowui.178.com/ui/19431]178镜像站分流下载[/url]<br/>[h]功能预览[/h]<br/>[list][*]更改团队标记的样式。<br/>[*]仅能更改界面中显示的团队标记，即头像、团框、右键菜单等界面上的标记样式；<br/>各模型头顶上的标记是 3D 游戏世界的一部份，无法更改。<br/>[*]如何使用：<br/>解压后，将 UI-RaidTargetingIcons.blp 放入对应游戏版本文件夹中的 Interface&#92;TargetingFrame，然后重启游戏。<br/>如果 Interface 目录中没有 TargetingFrame 文件夹，自行新建文件夹即可。<br/>[/list]<br/>[img]./mon_202412/29/5kQkfk-3778K1cToS74-3k.png[/img]<br/>[img]./mon_202412/29/5kQkfk-lefZ13T3cS91-kp.png[/img]<br/>[/quote]<br/>[quote][b][size=150%]ElvUI Login Screen and Character Select Glues[/size][/b][h][/h]<br/>功能简介：ElvUI 风格的登录界面材质<br/>适用版本：地心之战、大地的裂变<br/>下载地址：[url=https://www.wowinterface.com/downloads/info25941-ElvUILoginScreenandCharacterSelectGlues.html#info]WOWInterface[/url][url=https://wowui.178.com/ui/19432]178镜像站分流下载[/url]<br/>[h]功能预览[/h]<br/>[list][*]这是一款黑底方框风格的登录界面材质包。<br/>现今替换界面风格的方式以插件美化为主流，但插件要在玩家进入游戏后才会加载；因此，要美化登录界面与角色列表，必需直接替换材质。<br/>[*]材质包不依赖 ElvUI，不论是否使用 ElvUI 均可使用；只是风格与 ElvUI 这类黑底方框为主的界面较为适配。<br/>[*]如何安装：<br/>[list][*]下载后解压文件，先选择对应的游戏版本，有正式服 (retail) 和怀旧服 (classic)。<br/>[*]选择要使用的样式，内含蓝 (blue)、灰 (gray)、红 (red) 三种颜色，每种颜色又分为常规 (regular) 和半透明 (transparent) 两种，总共六种风格。<br/>[*]选好后，将整套材质放入对应版本文件夹下的 Interface 文件夹内。<br/>[img]./mon_202412/29/5kQkfk-azd1K1eT3cSox-f5.png[/img][/list]<br/>[*]请注意：<br/>安装后需要重启游戏才能应用材质。<br/>游戏内某些界面的材质也会被替换，因为它们和登录界面共用材质。<br/>在怀旧服使用可能会遇到材质有色差或略微偏移的情况。<br/>[/list]<br/>[collapse=材质展示][img]./mon_202412/29/5kQkfk-byv3XzT3cS1hc-u0.png[/img]<br/>[img]./mon_202412/29/5kQkfk-ka77XbT3cSzm-kw.png[/img]<br/>[img]./mon_202412/29/5kQkfk-ixhdXeT3cSzm-kw.png[/img]<br/>[img]./mon_202412/29/5kQkfk-lbjfXjT3cSzm-kw.png[/img]<br/>[/collapse]<br/>[/quote]<br/>[quote][b][size=150%]Clean Icons - Thin[/size][/b][h][/h]<br/>功能简介：纤细方框图标材质<br/>适用版本：地心之战<br/>下载地址：[url=https://www.wowinterface.com/downloads/info26534-CleanIcons-Thin.html]WOWInterface[/url][url=https://wowui.178.com/ui/19430]178镜像站分流下载[/url]<br/>[h]功能预览[/h]<br/>[list][*]这是一套图标材质包，使你可以不借助任何插件就将图标替换为有 1 像素黑色边框的方型图标。<br/>[*]使用方式：<br/>下载后，解压文件，获得一个 Icons 文件夹，将其放入对应版本文件夹下的 Interface 文件夹内 (与 Addons 文件夹同级)，然后重启游戏。<br/>[*]对于国服来说，替换图标有一个额外的好处，可以将被和谐的图标换回原版的。<br/>[/list]<br/>[img]./mon_202412/29/5kQkfk-9a6pK9ToS4o-2j.png[/img]<br/>[/quote]<br/>[quote]魔兽世界的第三方插件是一个开源社区，Curse 等发布平台上存在的插件足有五位数，其中绝大部份都是小插件；这些插件往往是作者为了自身特定需求而随手一写 (甚至 Lua 可能都是现学的)，功能不多但五花八门，更新取决于作者是否还玩魔兽，受众也只有同其需求的玩家，在玩家没有主动寻找的情况下能看见的潜在用户更少。但是，仅管现在 ElvUI/Plater/WA/Vuhdo 等高度自定义插件占据了半壁江山，其相关拓展也形成了子社区，那些主流外的小众插件仍是插件多样性的重要支撑。<br/><br/>插件周报的主旨即在让更多人认识各式各样的插件。[/quote]</p>
+				<br/>
+			</span><h4 class='silver subtitle postbodysubtitle'>附件</h4><span id='postattach0'></span><script>ubbcode.attach.load('postattach0','postcontent0',[ {aid:'',url:'mon_202412/29/5kQkfk-au4hZ2qT3cS15q-il.png',name:'5kQkfk-au4hZ2qT3cS15q-il.png',type:'img',thumb:'120',dscp:'',size:'978',url_utf8_org_name:'image%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-azd1K1eT3cSox-f5.png',name:'5kQkfk-azd1K1eT3cSox-f5.png',type:'img',thumb:'120',dscp:'',size:'50',url_utf8_org_name:'image%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-ka77XbT3cSzm-kw.png',name:'5kQkfk-ka77XbT3cSzm-kw.png',type:'img',thumb:'120',dscp:'',size:'1149',url_utf8_org_name:'32%2e%E9%80%8F%E7%81%B0%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-ixhdXeT3cSzm-kw.png',name:'5kQkfk-ixhdXeT3cSzm-kw.png',type:'img',thumb:'120',dscp:'',size:'1377',url_utf8_org_name:'31%2e%E9%80%8F%E8%93%9D%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-f25eXaT3cSzm-kw.png',name:'5kQkfk-f25eXaT3cSzm-kw.png',type:'img',thumb:'120',dscp:'',size:'1027',url_utf8_org_name:'26%2e%E9%BB%91%E8%93%9D%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-lbjfXjT3cSzm-kw.png',name:'5kQkfk-lbjfXjT3cSzm-kw.png',type:'img',thumb:'120',dscp:'',size:'1901',url_utf8_org_name:'25%2e%E9%80%8F%E7%BA%A2%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-3778K1cToS74-3k.png',name:'5kQkfk-3778K1cToS74-3k.png',type:'img',thumb:'24',dscp:'',size:'49',url_utf8_org_name:'raidicon%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-lefZ13T3cS91-kp.png',name:'5kQkfk-lefZ13T3cS91-kp.png',type:'img',thumb:'120',dscp:'',size:'390',url_utf8_org_name:'image%2epng'},{aid:'',url:'mon_202412/29/5kQkfk-9a6pK9ToS4o-2j.png',name:'5kQkfk-9a6pK9ToS4o-2j.png',type:'img',thumb:'24',dscp:'',size:'10',url_utf8_org_name:'29%2eTHIN%2epng'}],'0','42868231','64104819','1735449357','0')</script><div class=clear></div><h4 class='silver subtitle postbodysubtitle'>改动</h4><span id='alertc0'></span><script>commonui.loadAlertInfo('[E1735477811 0 0]	','alertc0')</script><br class='clear'/>			<div class='clear'></div>
+			<div id='postsign0' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign0').parentNode.nextSibling,0,'200')
+commonui.postArg.proc( 0,
+$('postcontainer0'),$('postsubject0'),$('postcontent0'),$('postsign0'),$('posterinfo0'),$('postInfo0'),$('postBtnPos0'),
+null,null,0,33566720,
+null,'64104819',1735449357,'10,5,0','30',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow0','1')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow1' class='postrow row1'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo1' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=64104819' id='postauthor1' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer1'><a id='pid802199431Anchor'></a><a name='l1'></a>
+			<div class='postBtnPos' id='postBtnPos1'></div>
+			<div class='postInfo' id='postInfo1'><span id='postdate1' title='reply time'>2024-12-29 13:36</span></div>
+			<span id='postcontentandsubject1'>
+				<h3 id='postsubject1'></h3><br/>
+				<span id='postcontent1' class='postcontent ubbcode'>周报仅介绍非高清版的细边框图标 Clean Icons - Thin<br/><br/>另有高清版本的细边框图标 Clean Icons - Mechagnome Edition<br/>仓库：[url]https://github.com/AcidWeb/Clean-Icons-Mechagnome-Edition/releases[/url]<br/>插件站展示：[url]https://www.wowinterface.com/downloads/info25064-CleanIcons-MechagnomeEdition[/url]<br/><br/>由于高清图标包文件过大，更新器无法负荷，如需要高清图标包，请在论坛里搜索关键字 &quot;高清&quot; 或 &quot;Mechagnome&quot; 或 &quot;图标&quot;，不定期会有人搬运。<br/>例如周报发帖时，最新的搬运帖：[url]https://bbs.nga.cn/read.php?tid=42785957[/url]</span>
+				<br/>
+			</span><h4 class='silver subtitle postbodysubtitle'>改动</h4><span id='alertc1'></span><script>commonui.loadAlertInfo('[E1735450752 0 0]	','alertc1')</script><br class='clear'/>			<div class='clear'></div>
+			<div id='postsign1' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign1').parentNode.nextSibling,1,'200')
+commonui.postArg.proc( 1,
+$('postcontainer1'),$('postsubject1'),$('postcontent1'),$('postsign1'),$('posterinfo1'),$('postInfo1'),$('postBtnPos1'),
+null,null,802199431,4096,
+null,'64104819',1735450560,'0,1,0','454',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow1','2')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow2' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo2' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=35145892' id='postauthor2' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer2'><a id='pid802680714Anchor'></a><a name='l2'></a>
+			<div class='postBtnPos' id='postBtnPos2'></div>
+			<div class='postInfo' id='postInfo2'><span id='postdate2' title='reply time'>2025-01-01 12:35</span></div>
+			<span id='postcontentandsubject2'>
+				<h3 id='postsubject2'></h3><br/>
+				<span id='postcontent2' class='postcontent ubbcode'>有没有人搬运下，没有地方下载</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign2' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign2').parentNode.nextSibling,2,'200')
+commonui.postArg.proc( 2,
+$('postcontainer2'),$('postsubject2'),$('postcontent2'),$('postsign2'),$('posterinfo2'),$('postInfo2'),$('postBtnPos2'),
+null,null,802680714,0,
+null,'35145892',1735706145,'0,0,0','28',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow2','3')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow3' class='postrow row1'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo3' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=33879634' id='postauthor3' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer3'><a id='pid802758423Anchor'></a><a name='l3'></a>
+			<div class='postBtnPos' id='postBtnPos3'></div>
+			<div class='postInfo' id='postInfo3'><span id='postdate3' title='reply time'>2025-01-01 21:21</span></div>
+			<span id='postcontentandsubject3'>
+				<h3 id='postsubject3'></h3><br/>
+				<span id='postcontent3' class='postcontent ubbcode'>这tm<br/><br/>178插件站那个斗大的下载按钮 还能&quot;没有地方下载&quot;???</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign3' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign3').parentNode.nextSibling,3,'200')
+commonui.postArg.proc( 3,
+$('postcontainer3'),$('postsubject3'),$('postcontent3'),$('postsign3'),$('posterinfo3'),$('postInfo3'),$('postBtnPos3'),
+null,null,802758423,0,
+null,'33879634',1735737675,'0,2,0','62',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow3','4')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow4' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo4' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=60745680' id='postauthor4' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer4'><a id='pid815202870Anchor'></a><a name='l4'></a>
+			<div class='postBtnPos' id='postBtnPos4'></div>
+			<div class='postInfo' id='postInfo4'><span id='postdate4' title='reply time'>2025-03-24 01:39</span></div>
+			<span id='postcontentandsubject4'>
+				<h3 id='postsubject4'></h3><br/>
+				<span id='postcontent4' class='postcontent ubbcode'>大佬我是直接替换 Interface下的材质，但是如DZ武器上毒的图标和目标头像DEBUFF，还有小地图下面比如SM的SX 10分DEBUFF材质没效果，如果不要插件的话可以解决吗？<br/>[img]./mon_202503/24/5kQ0-a86uK1eT1kSdc-86.jpg[/img]<br/>[img]./mon_202503/24/5kQ0-6lpyKoT1kSa6-66.jpg[/img]</span>
+				<br/>
+			</span><h4 class='silver subtitle postbodysubtitle'>附件</h4><span id='postattach4'></span><script>ubbcode.attach.load('postattach4','postcontent4',[ {aid:'',url:'mon_202503/24/5kQ0-6lpyKoT1kSa6-66.jpg',name:'5kQ0-6lpyKoT1kSa6-66.jpg',type:'img',thumb:'56',dscp:'',size:'24',url_utf8_org_name:'111111%2epng'},{aid:'',url:'mon_202503/24/5kQ0-a86uK1eT1kSdc-86.jpg',name:'5kQ0-a86uK1eT1kSdc-86.jpg',type:'img',thumb:'56',dscp:'',size:'50',url_utf8_org_name:'2222%2epng'}],'815202870','42868231','60745680','1742751540','4')</script><div class=clear></div>			<div class='clear'></div>
+			<div id='postsign4' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign4').parentNode.nextSibling,4,'200')
+commonui.postArg.proc( 4,
+$('postcontainer4'),$('postsubject4'),$('postcontent4'),$('postsign4'),$('posterinfo4'),$('postInfo4'),$('postBtnPos4'),
+null,null,815202870,12288,
+null,'60745680',1742751540,'0,0,0','222',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow4','5')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow5' class='postrow row1'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo5' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=60265807' id='postauthor5' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer5'><a id='pid815229196Anchor'></a><a name='l5'></a>
+			<div class='postBtnPos' id='postBtnPos5'></div>
+			<div class='postInfo' id='postInfo5'><span id='postdate5' title='reply time'>2025-03-24 09:49</span></div>
+			<span id='postcontentandsubject5'>
+				<h3 id='postsubject5'></h3><br/>
+				<span id='postcontent5' class='postcontent ubbcode'>插眼插眼zsbd</span>
+				<br/>
+			</span><h4 class='silver subtitle postbodysubtitle'>改动</h4><span id='alertc5'></span><script>commonui.loadAlertInfo('	[L2 200 0 0 0 请合理使用收藏]','alertc5')</script><br class='clear'/>			<div class='clear'></div>
+			<div id='postsign5' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign5').parentNode.nextSibling,5,'200')
+commonui.postArg.proc( 5,
+$('postcontainer5'),$('postsubject5'),$('postcontent5'),$('postsign5'),$('posterinfo5'),$('postInfo5'),$('postBtnPos5'),
+null,null,815229196,2048,
+null,'60265807',1742780993,'0,0,0','12',
+'','','7 iOS','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow5','6')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow6' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo6' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=66036713' id='postauthor6' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer6'><a id='pid818587743Anchor'></a><a name='l6'></a>
+			<div class='postBtnPos' id='postBtnPos6'></div>
+			<div class='postInfo' id='postInfo6'><span id='postdate6' title='reply time'>2025-04-14 16:06</span></div>
+			<span id='postcontentandsubject6'>
+				<h3 id='postsubject6'></h3><br/>
+				<span id='postcontent6' class='postcontent ubbcode'>感谢大佬的分享</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign6' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign6').parentNode.nextSibling,6,'200')
+commonui.postArg.proc( 6,
+$('postcontainer6'),$('postsubject6'),$('postcontent6'),$('postsign6'),$('posterinfo6'),$('postInfo6'),$('postBtnPos6'),
+null,null,818587743,0,
+null,'66036713',1744617965,'0,0,0','14',
+'','','7 iOS','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow6','7')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow7' class='postrow row1'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo7' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=63649689' id='postauthor7' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer7'><a id='pid818599271Anchor'></a><a name='l7'></a>
+			<div class='postBtnPos' id='postBtnPos7'></div>
+			<div class='postInfo' id='postInfo7'><span id='postdate7' title='reply time'>2025-04-14 17:12</span></div>
+			<span id='postcontentandsubject7'>
+				<h3 id='postsubject7'></h3><br/>
+				<span id='postcontent7' class='postcontent ubbcode'>[quote][pid=815202870,42868231,1]Reply[/pid] [b]Post by [uid=60745680]暗影锋刄[/uid] (2025-03-24 01:39):[/b]<br/><br/>大佬我是直接替换 Interface下的材质，但是如DZ武器上毒的图标和目标头像DEBUFF，还有小地图下面比如SM的SX 10分DEBUFF材质没效果，如果不要插件的话可以解决吗？<br/>[img]./mon_202503/24/5kQ0-a86uK1eT1kSdc-86.jpg[/img]<br/>[img]./mon_202503/24/5kQ0-6lpyKoT1kSa6-66.jpg[/img][/quote]<br/><br/>很可能是新版本加入的材质，这些新加入的图标需要加入才能生效，可以的话自己制作，问chatpgt或者deepseek，具体的流程</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign7' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign7').parentNode.nextSibling,7,'200')
+commonui.postArg.proc( 7,
+$('postcontainer7'),$('postsubject7'),$('postcontent7'),$('postsign7'),$('posterinfo7'),$('postInfo7'),$('postBtnPos7'),
+null,null,818599271,0,
+null,'63649689',1744621978,'0,0,0','116',
+'','','7 iOS','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow7','8')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow8' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo8' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=60745680' id='postauthor8' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer8'><a id='pid818634270Anchor'></a><a name='l8'></a>
+			<div class='postBtnPos' id='postBtnPos8'></div>
+			<div class='postInfo' id='postInfo8'><span id='postdate8' title='reply time'>2025-04-14 21:54</span></div>
+			<span id='postcontentandsubject8'>
+				<h3 id='postsubject8'></h3><br/>
+				<span id='postcontent8' class='postcontent ubbcode'>[b]Reply to [pid=818599271,42868231,1]Reply[/pid] Post by [uid=63649689]yxllllll[/uid] (2025-04-14 17:12)[/b]<br/>我已将就用了[s:ac:计划通]</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign8' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign8').parentNode.nextSibling,8,'200')
+commonui.postArg.proc( 8,
+$('postcontainer8'),$('postsubject8'),$('postcontent8'),$('postsign8'),$('posterinfo8'),$('postInfo8'),$('postBtnPos8'),
+null,null,818634270,0,
+null,'60745680',1744638891,'0,0,0','41',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow8','9')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow9' class='postrow row1'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo9' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=62165354' id='postauthor9' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer9'><a id='pid833129381Anchor'></a><a name='l9'></a>
+			<div class='postBtnPos' id='postBtnPos9'></div>
+			<div class='postInfo' id='postInfo9'><span id='postdate9' title='reply time'>2025-07-23 22:10</span></div>
+			<span id='postcontentandsubject9'>
+				<h3 id='postsubject9'></h3><br/>
+				<span id='postcontent9' class='postcontent ubbcode'>大神，团队框架跟血条上的标记材质不能改么</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign9' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign9').parentNode.nextSibling,9,'200')
+commonui.postArg.proc( 9,
+$('postcontainer9'),$('postsubject9'),$('postcontent9'),$('postsign9'),$('posterinfo9'),$('postInfo9'),$('postBtnPos9'),
+null,null,833129381,0,
+null,'62165354',1753279821,'0,0,0','40',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow9','10')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow10' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo10' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=448190' id='postauthor10' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer10'><a id='pid846969750Anchor'></a><a name='l10'></a>
+			<div class='postBtnPos' id='postBtnPos10'></div>
+			<div class='postInfo' id='postInfo10'><span id='postdate10' title='reply time'>2025-11-08 15:22</span></div>
+			<span id='postcontentandsubject10'>
+				<h3 id='postsubject10'></h3><br/>
+				<span id='postcontent10' class='postcontent ubbcode'>正要找这个团队标记图标，太感谢了。</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign10' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign10').parentNode.nextSibling,10,'200')
+commonui.postArg.proc( 10,
+$('postcontainer10'),$('postsubject10'),$('postcontent10'),$('postsign10'),$('posterinfo10'),$('postInfo10'),$('postBtnPos10'),
+null,null,846969750,0,
+null,'448190',1762586523,'0,0,0','34',
+'','','7 iOS','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow10','11')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow11' class='postrow row1'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo11' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=448190' id='postauthor11' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer11'><a id='pid850249996Anchor'></a><a name='l11'></a>
+			<div class='postBtnPos' id='postBtnPos11'></div>
+			<div class='postInfo' id='postInfo11'><span id='postdate11' title='reply time'>2025-12-06 19:36</span></div>
+			<span id='postcontentandsubject11'>
+				<h3 id='postsubject11'></h3><br/>
+				<span id='postcontent11' class='postcontent ubbcode'>谢谢，想要这个。感谢</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign11' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign11').parentNode.nextSibling,11,'200')
+commonui.postArg.proc( 11,
+$('postcontainer11'),$('postsubject11'),$('postcontent11'),$('postsign11'),$('posterinfo11'),$('postInfo11'),$('postBtnPos11'),
+null,null,850249996,0,
+null,'448190',1765020996,'0,0,0','20',
+'','','7 iOS','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow11','12')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow12' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo12' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=1359486' id='postauthor12' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer12'><a id='pid859037113Anchor'></a><a name='l12'></a>
+			<div class='postBtnPos' id='postBtnPos12'></div>
+			<div class='postInfo' id='postInfo12'><span id='postdate12' title='reply time'>2026-02-24 14:40</span></div>
+			<span id='postcontentandsubject12'>
+				<h3 id='postsubject12'></h3><br/>
+				<span id='postcontent12' class='postcontent ubbcode'>赞美楼主！<br/>请问，帖子中：ElvUI 风格的登录界面材质，正式服12.0版本可以用吗？</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign12' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign12').parentNode.nextSibling,12,'200')
+commonui.postArg.proc( 12,
+$('postcontainer12'),$('postsubject12'),$('postcontent12'),$('postsign12'),$('posterinfo12'),$('postInfo12'),$('postBtnPos12'),
+null,null,859037113,0,
+null,'1359486',1771915219,'0,0,0','73',
+'','','8 Android','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow12','13')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow13' class='postrow row1'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo13' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=5031835' id='postauthor13' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer13'><a id='pid859037981Anchor'></a><a name='l13'></a>
+			<div class='postBtnPos' id='postBtnPos13'></div>
+			<div class='postInfo' id='postInfo13'><span id='postdate13' title='reply time'>2026-02-24 14:47</span></div>
+			<span id='postcontentandsubject13'>
+				<h3 id='postsubject13'></h3><br/>
+				<span id='postcontent13' class='postcontent ubbcode'>[quote][pid=859037113,42868231,1]Reply[/pid] [b]Post by [uid=1359486]hgn1988[/uid] (2026-02-24 14:40):[/b]<br/><br/>赞美楼主！<br/>请问，帖子中：ElvUI 风格的登录界面材质，正式服12.0版本可以用吗？[/quote]<br/>可以用，不过你有这问的时间，都自己验证完了....</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign13' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign13').parentNode.nextSibling,13,'200')
+commonui.postArg.proc( 13,
+$('postcontainer13'),$('postsubject13'),$('postcontent13'),$('postsign13'),$('posterinfo13'),$('postInfo13'),$('postBtnPos13'),
+null,null,859037981,0,
+null,'5031835',1771915662,'0,0,0','51',
+'','','0 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow13','14')
+</script>
+
+<table class='forumbox postbox' cellspacing='1px'>
+	<tr id='post1strow14' class='postrow row2'>
+		<td class='c1' style='vertical-align:top;text-align:center'>
+			<span id='posterinfo14' class='posterinfo'>
+				<a href='nuke.php?func=ucp&uid=25496277' id='postauthor14' class='author b'></a>
+			</span>
+		</td>
+		<td class='c2' style='vertical-align:top' id='postcontainer14'><a id='pid863290565Anchor'></a><a name='l14'></a>
+			<div class='postBtnPos' id='postBtnPos14'></div>
+			<div class='postInfo' id='postInfo14'><span id='postdate14' title='reply time'>2026-04-03 01:36</span></div>
+			<span id='postcontentandsubject14'>
+				<h3 id='postsubject14'></h3><br/>
+				<span id='postcontent14' class='postcontent ubbcode'>大佬，raidicons下载不了了，可以传一个吗？</span>
+				<br/>
+			</span>			<div class='clear'></div>
+			<div id='postsign14' class='x'></div>			</td><td class='adshid'></td>
+	</tr>
+</table><script>
+ngaAds.bbs_ads8_load_new($('postsign14').parentNode.nextSibling,14,'200')
+commonui.postArg.proc( 14,
+$('postcontainer14'),$('postsubject14'),$('postcontent14'),$('postsign14'),$('posterinfo14'),$('postInfo14'),$('postBtnPos14'),
+null,null,863290565,0,
+null,'25496277',1775151419,'0,0,0','41',
+'','','31 /','',null,0 )
+if(ngaAds.bbs_ads31_gen)ngaAds.bbs_ads31_gen('post1strow14','15')
+</script>
+<!--postlistend-->
+</div>
+</div>
+
+
+<div id='m_pbtnbtm' class='module_wrap'><div class='w100'>
+<div class='right_' id='postbbtm'><a href='post.php?action=reply&fid=200&tid=42868231'>发表回复</a><script type='text/javascript'>commonui.topicBtn.load($('postbbtm'),200,42868231)</script></div><div class='left' name='pageball' id='pagebbtm'></div><div class='clear'></div>
+</div></div>
+
+<div id='b_nav' class='module_wrap'>
+<div class='nav'><a href='/' class='nav_root'>NGA玩家社区</a><span class='nav_spr'>&raquo;</span><a href='/thread.php?fid=200' class='nav_link' data-fb='134217832'>插件技术综合讨论区</a><span class='nav_spr'>&raquo;</span><h1><a href='/read.php?tid=42868231' class='nav_link' data-fb=''>[插件周报] Raid icons 团队标记材质、ElvUI LoginScreen and CharacterSelectGlues 登录界面材质、Clean Icons - Thin 纤细方框图标</a></h1><div class='clear'></div></div>
+</div>
+
+<span id='fast_post_c'></span>
+<script type='text/javascript'>
+commonui.advNav($('b_nav'));
+ngaAds.bbs_ads14_gen()
+if(commonui.fastPostUi)commonui.fastPostUi(200,42868231)
+</script>
+<script type='text/javascript'>//everyload
+if(commonui.afterPostProc)commonui.afterPostProc()
+</script>
+
+<div class='clear'></div>
+<script>//everypage
+
+if('serviceWorker' in navigator && __SCRIPTS.service && __GP.admin){
+	navigator.serviceWorker.ready.then(function(reg){
+		window.__SERVER_WORKER = reg.active
+		})
+	navigator.serviceWorker.register(__SCRIPTS.service,{scope: '/'}).then(function(reg) {
+		console.log('serviceWorker reg '+__SCRIPTS.service)
+		})
+	}
+
+add_pv_count('01c4614f24e14020e036f4c3597aa059')
+
+</script>
+<script>//everypage
+if(ngaAds && ngaAds.syncAfterload)ngaAds.syncAfterload()
+if(window.__FORUM_JUMP_TMP){commonui.alert(__FORUM_JUMP_TMP);__FORUM_JUMP_TMP=''}
+</script>
+<div id='footer' class='cpinfo'><div class='xtxt silver'>商务市场合作: BD@infinities.com.cn , 内容合作: wangchuang@infinities.com.cn / QQ 972310705 , 违法和不良信息举报电话: 010-87538607 邮箱: jubao@infinities.com.cn <a href='https://www.12377.cn'>网上有害信息举报专区</a><br/><a href='http://beian.miit.gov.cn'>京ICP备16021487号-7</a> <a href='http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=京公网安备11010802027588号'>京公网安备11010802027588号</a> 电信增值业务许可证 京B2-20171340
+<a key ='5652d13cefbfb049451503f9' logo_size='32x12' logo_type='' href='http://www.anquan.org' style='display:none'><script>//document.write('<scr'+'ipt src="'+location.protocol+'//static.anquan.org/static/outer/js/aq_auth.js" type="text/javasc'+'ript"></scr'+'ipt>')</script></a>
+ <span style='display:inline-block;vertical-align:middle;'></span>
+</div>
+<br/>
+</div>
+
+</div id='mc'>
+</div id='mmc'>
+<script>
+if(commonui.loadUserScript)
+	commonui.loadUserScript()
+commonui.triggerEventDOMContentLoadedAct()
+if(window.ngaAds && ngaAds.bbs_ads58_gen)ngaAds.bbs_ads58_gen()
+</script>
+</body>
+</html>

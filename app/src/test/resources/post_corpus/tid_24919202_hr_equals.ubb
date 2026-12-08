@@ -1,0 +1,8 @@
+[color=crimson]下面的CVar可以直接拷贝使用[/color]
+
+======
+
+[b]/run SetCVar("nameplateMotion", 1)[/b]
+===其他===
+正文
+======Core 文件======

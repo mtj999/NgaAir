@@ -1,0 +1,10 @@
+[align=center][b]动画一[/b][/align]
+[code]if t <= 3 then
+    f = 1
+end[/code]
+[align=center][b]动画二：螺旋[/b][/align]
+[quote]螺旋内容阿基米德[/quote]
+[code]if stacks >= 3 then
+    f = 2
+end[/code]
+[align=center][b]动画三[/b][/align]
