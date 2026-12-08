@@ -19,3 +19,6 @@
 keystore.properties
 *.log
 .DS_Store
+
+_gh_auth_*.txt
+
