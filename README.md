@@ -6,9 +6,13 @@
 
 ## 截图
 
-![截图1](docs/screenshots/1.jpg)![截图2](docs/screenshots/2.jpg)
-![截图3](docs/screenshots/3.jpg)![截图4](docs/screenshots/4.jpg)
-![截图5](docs/screenshots/5.jpg)
+<p>
+  <img src="docs/screenshots/1.jpg" width="240" alt="截图1" />
+  <img src="docs/screenshots/2.jpg" width="240" alt="截图2" />
+  <img src="docs/screenshots/3.jpg" width="240" alt="截图3" />
+  <img src="docs/screenshots/4.jpg" width="240" alt="截图4" />
+  <img src="docs/screenshots/5.jpg" width="240" alt="截图5" />
+</p>
 
 ## 功能（起步）
 
