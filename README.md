@@ -6,10 +6,8 @@
 
 ## 截图
 
-![截图1](docs/screenshots/1.jpg)
-![截图2](docs/screenshots/2.jpg)
-![截图3](docs/screenshots/3.jpg)
-![截图4](docs/screenshots/4.jpg)
+![截图1](docs/screenshots/1.jpg)![截图2](docs/screenshots/2.jpg)
+![截图3](docs/screenshots/3.jpg)![截图4](docs/screenshots/4.jpg)
 ![截图5](docs/screenshots/5.jpg)
 
 ## 功能（起步）
