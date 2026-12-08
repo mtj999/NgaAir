@@ -88,6 +88,7 @@ import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.ngaair.client.data.NgaInternalLinks
+import com.ngaair.client.data.NgaUrls
 import com.ngaair.client.data.media.ImageGallerySaver
 import com.ngaair.client.data.topic.ContentAlign
 import com.ngaair.client.data.topic.ContentBlock
@@ -95,6 +96,7 @@ import com.ngaair.client.data.topic.InlineLink
 import com.ngaair.client.data.topic.InlineSpan
 import com.ngaair.client.ui.common.LocalOpenBrowseUrl
 import com.ngaair.client.ui.common.ProvideBrowseUrlHandler
+import com.ngaair.client.ui.common.rememberSizedImageRequest
 import com.ngaair.client.ui.theme.NgaCardShape
 import com.ngaair.client.ui.theme.NgaDimens
 import com.ngaair.client.ui.theme.ngaExtra
@@ -201,7 +203,8 @@ private fun PostContentBlockView(
             )
         }
         is ContentBlock.Image -> {
-            // 原 URL + 版式不变（Fit / max-width）；仅限制解码像素省 RAM（≠ 改显示大小）
+            // 关「帖内自动加载图片」时只有占位文字，不建 AsyncImage → 不下载。
+            // 开启或点加载：NGA 图床走 .thumb.jpg；点开大图仍用原 URL。
             val boxAlign = when (contentAlign) {
                 ContentAlign.Center -> Alignment.Center
                 ContentAlign.Right -> Alignment.CenterEnd
@@ -213,6 +216,7 @@ private fun PostContentBlockView(
                 )
             var loadNow by remember(block.url) { mutableStateOf(false) }
             val shouldLoad = autoLoad || loadNow
+            val thumbUrl = remember(block.url) { NgaUrls.toThumbJpg(block.url) }
             BoxWithConstraints(
                 // 上下一点点间距，避免贴着 Code/文字糊在一起
                 modifier = Modifier
@@ -240,13 +244,17 @@ private fun PostContentBlockView(
                 } else {
                     val context = LocalContext.current
                     val density = LocalDensity.current
+                    val usingThumb = thumbUrl != block.url
+                    // thumb 约 320 宽；外链无 thumb 仍按屏宽解码
                     val decodePx = with(density) {
-                        maxWidth.roundToPx().coerceIn(320, 1440)
+                        val cap = if (usingThumb) 480 else 1080
+                        maxWidth.roundToPx().coerceIn(160, cap)
                     }
                     AsyncImage(
                         model = ImageRequest.Builder(context)
-                            .data(block.url)
+                            .data(thumbUrl)
                             .size(decodePx)
+                            .crossfade(false)
                             .build(),
                         contentDescription = "图片",
                         contentScale = ContentScale.Fit,
@@ -290,7 +298,7 @@ private fun PostContentBlockView(
             var loadNow by remember(block.url) { mutableStateOf(false) }
             if (showStickers || loadNow) {
                 AsyncImage(
-                    model = block.url,
+                    model = rememberSizedImageRequest(block.url, 26.dp, maxPx = 128),
                     contentDescription = "表情",
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(26.dp),
@@ -913,7 +921,11 @@ private fun InlineRichText(
                         ),
                     ) {
                         AsyncImage(
-                            model = link.url,
+                            model = rememberSizedImageRequest(
+                                link.url,
+                                stickerDp.dp,
+                                maxPx = 128,
+                            ),
                             contentDescription = "表情",
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.size(stickerDp.dp),
@@ -1109,7 +1121,8 @@ private fun ZoomableGalleryImage(
         onScaleChange(next)
     }
     val metrics = context.resources.displayMetrics
-    val decodePx = metrics.widthPixels.coerceIn(720, 2048)
+    // 大图预览按屏宽；放大靠 graphicsLayer，不必按 2K 原图像素常驻
+    val decodePx = metrics.widthPixels.coerceIn(720, 1440)
 
     Box(
         modifier = Modifier

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 对齐原 PNG：灰圆底 #DEDCDC + 中间空心人（自备，非 NGA 潜水头盔） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="#DEDCDC"
+        android:pathData="M20,20m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
+    <!-- 头：空心圆 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M20,13m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0"
+        android:strokeWidth="1.5"
+        android:strokeColor="#9E9A9A" />
+    <!-- 肩：空心弧 -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M11.5,28c0,-4.6 3.8,-7.5 8.5,-7.5s8.5,2.9 8.5,7.5"
+        android:strokeWidth="1.5"
+        android:strokeColor="#9E9A9A"
+        android:strokeLineCap="round" />
+</vector>

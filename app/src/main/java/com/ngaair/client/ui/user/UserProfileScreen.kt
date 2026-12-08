@@ -61,6 +61,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.ngaair.client.NgaAirApp
 import com.ngaair.client.R
+import com.ngaair.client.ui.common.rememberSizedImageRequest
 import com.ngaair.client.data.settings.ReadingFontScale
 import com.ngaair.client.data.topic.PostContentParser
 import com.ngaair.client.data.topic.TopicSummary
@@ -138,33 +139,36 @@ fun UserProfileScreen(
                 },
                 actions = {
                     if (!state.isSelf) {
-                        IconButton(onClick = { menuOpen = true }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = "菜单")
-                        }
-                        NgaDropdownMenu(
-                            expanded = menuOpen,
-                            onDismissRequest = { menuOpen = false },
-                        ) {
-                            NgaDropdownMenuItem(
-                                text = {
-                                    Text(if (state.following) "取消关注" else "关注")
-                                },
-                                enabled = !state.actionBusy,
-                                onClick = {
-                                    menuOpen = false
-                                    runRelationAction(viewModel::toggleFollow)
-                                },
-                            )
-                            NgaDropdownMenuItem(
-                                text = {
-                                    Text(if (state.blocked) "移出黑名单" else "拉黑")
-                                },
-                                enabled = !state.actionBusy,
-                                onClick = {
-                                    menuOpen = false
-                                    runRelationAction(viewModel::toggleBlock)
-                                },
-                            )
+                        // DropdownMenu 锚在父布局；须与按钮同 Box，否则会落到 actions 行左侧
+                        Box {
+                            IconButton(onClick = { menuOpen = true }) {
+                                Icon(Icons.Filled.MoreVert, contentDescription = "菜单")
+                            }
+                            NgaDropdownMenu(
+                                expanded = menuOpen,
+                                onDismissRequest = { menuOpen = false },
+                            ) {
+                                NgaDropdownMenuItem(
+                                    text = {
+                                        Text(if (state.following) "取消关注" else "关注")
+                                    },
+                                    enabled = !state.actionBusy,
+                                    onClick = {
+                                        menuOpen = false
+                                        runRelationAction(viewModel::toggleFollow)
+                                    },
+                                )
+                                NgaDropdownMenuItem(
+                                    text = {
+                                        Text(if (state.blocked) "移出黑名单" else "拉黑")
+                                    },
+                                    enabled = !state.actionBusy,
+                                    onClick = {
+                                        menuOpen = false
+                                        runRelationAction(viewModel::toggleBlock)
+                                    },
+                                )
+                            }
                         }
                     }
                 },
@@ -562,7 +566,7 @@ private fun ProfileAvatar(url: String) {
     ) {
         if (url.isNotBlank()) {
             AsyncImage(
-                model = url,
+                model = rememberSizedImageRequest(url, 56.dp, maxPx = 256),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 placeholder = placeholder,

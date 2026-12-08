@@ -1,9 +1,11 @@
 package com.ngaair.client
 
 import android.app.Application
+import android.content.ComponentCallbacks2
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.disk.DiskCache
+import coil.imageLoader
 import coil.memory.MemoryCache
 import com.ngaair.client.data.SessionRepository
 import com.ngaair.client.data.forum.ForumCatalogCache
@@ -187,27 +189,42 @@ class NgaAirApp : Application(), ImageLoaderFactory {
         forumDiskReady.await()
     }
 
-    /** 限制图片内存缓存，降低帖内图/头像常驻运存。 */
+    /**
+     * 图片缓存：固定字节上限（不用堆百分比）。
+     * 高端机 10% 堆可达数十 MB，看几帖图就把运存抬到 190 附近。
+     */
     override fun newImageLoader(): ImageLoader {
         return ImageLoader.Builder(this)
             .crossfade(false)
             .memoryCache {
                 MemoryCache.Builder(this)
-                    .maxSizePercent(0.10)
+                    .maxSizeBytes(COIL_MEMORY_MAX_BYTES)
                     .build()
             }
             .diskCache {
                 DiskCache.Builder()
                     .directory(cacheDir.resolve("coil"))
-                    .maxSizeBytes(40L * 1024L * 1024L)
+                    .maxSizeBytes(COIL_DISK_MAX_BYTES)
                     .build()
             }
             .build()
     }
 
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // 后台 / 系统催收时先丢掉可重建的解码图，压住看帖后的常驻
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+            imageLoader.memoryCache?.clear()
+        }
+    }
+
     companion object {
         lateinit var instance: NgaAirApp
             private set
+
+        /** 解码图内存缓存约 12MB，避免随设备堆上限膨胀。 */
+        private const val COIL_MEMORY_MAX_BYTES = 12 * 1024 * 1024
+        private const val COIL_DISK_MAX_BYTES = 32L * 1024L * 1024L
 
         private const val AUTO_CHECK_IN_DELAY_MS = 5_000L
 

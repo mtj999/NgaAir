@@ -60,8 +60,8 @@ import com.ngaair.client.ui.theme.ngaExtra
 private const val GRID_COLUMNS = 4
 
 /** 列表 / 宫格共用：外卡片、内图标。 */
-private val HomeIconCardSize = 45.dp
-private val HomeIconSize = 35.dp
+private val HomeIconCardSize = 48.dp
+private val HomeIconSize = 42.dp
 private val HomeIconCardPadding = (HomeIconCardSize - HomeIconSize) / 2
 
 private data class EnabledCategoryBlock(

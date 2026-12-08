@@ -5,6 +5,9 @@ import com.ngaair.client.data.NgaUrls
 import com.ngaair.client.data.network.NgaHttp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -18,6 +21,7 @@ import java.util.concurrent.ConcurrentHashMap
  * 有文件直接读；没有才下并写入。清 Coil/cache 不动这里。
  * 下载失败按文件名记一次，进程内不再重试，避免返回社区反复打网。
  * [localFile] 带进程内命中/未命中缓存，避免返回社区时主线程反复 stat。
+ * [revision] 新图标落盘后递增，让界面重读本地而不一直卡在占位。
  */
 class ForumIconStore(
     context: Context,
@@ -28,6 +32,8 @@ class ForumIconStore(
     private val failedNames = ConcurrentHashMap.newKeySet<String>()
     private val hitCache = ConcurrentHashMap<String, File>()
     private val missCache = ConcurrentHashMap.newKeySet<String>()
+    private val _revision = MutableStateFlow(0)
+    val revision: StateFlow<Int> = _revision.asStateFlow()
 
     fun localFile(url: String): File? {
         val file = fileForUrl(url) ?: return null
@@ -68,6 +74,7 @@ class ForumIconStore(
             } else {
                 missCache.remove(dest.name)
                 hitCache[dest.name] = got
+                _revision.value = _revision.value + 1
             }
             got
         }

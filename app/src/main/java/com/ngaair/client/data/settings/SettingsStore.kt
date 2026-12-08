@@ -58,7 +58,7 @@ enum class ForumBrowseLayout(val label: String) {
 
     companion object {
         fun fromStorage(raw: String?): ForumBrowseLayout =
-            entries.firstOrNull { it.name == raw } ?: LIST
+            entries.firstOrNull { it.name == raw } ?: GRID
     }
 }
 

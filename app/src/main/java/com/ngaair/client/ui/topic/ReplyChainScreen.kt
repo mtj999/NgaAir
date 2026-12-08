@@ -75,7 +75,6 @@ fun ReplyChainScreen(
     var resolvedTid by remember { mutableStateOf(tid) }
     var pageSize by remember { mutableStateOf(20) }
     var reloadToken by remember { mutableStateOf(0) }
-    var listScrollEnabled by remember { mutableStateOf(true) }
 
     fun openFloor(floor: TopicFloor) {
         val openTid = resolvedTid.ifBlank { tid }
@@ -163,7 +162,6 @@ fun ReplyChainScreen(
             }
             else -> {
                 LazyColumn(
-                    userScrollEnabled = listScrollEnabled,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(padding),
@@ -176,9 +174,6 @@ fun ReplyChainScreen(
                             isOp = false,
                             canEdit = false,
                             fontScale = fontScale,
-                            onQuoteSwipeActiveChange = { active ->
-                                listScrollEnabled = !active
-                            },
                             contentActions = PostContentActions(
                                 onTid = { t -> onOpenFloor(t, "", 1) },
                                 onPid = { t, p, page ->

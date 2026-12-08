@@ -86,9 +86,10 @@ object NgaUrls {
 
     /**
      * 正文/列表默认小图：原图 URL 后加 `.thumb.jpg`（官方约 320 宽档）。
-     * 已是 thumb/medium 则原样返回。
+     * 仅 NGA 图床；外链原样。已是 thumb/medium、表情/头像路径不改。
      */
     fun toThumbJpg(fullUrl: String): String {
+        if (!supportsNgaThumb(fullUrl)) return fullUrl
         if (fullUrl.contains(".thumb.", ignoreCase = true) ||
             fullUrl.contains(".medium.", ignoreCase = true)
         ) {
@@ -98,5 +99,19 @@ object NgaUrls {
         val base = if (q >= 0) fullUrl.substring(0, q) else fullUrl
         val query = if (q >= 0) fullUrl.substring(q) else ""
         return "$base.thumb.jpg$query"
+    }
+
+    /** 可否走 CDN `.thumb.jpg`（外链乱加会 404）。 */
+    fun supportsNgaThumb(url: String): Boolean {
+        val schemeSplit = url.indexOf("://")
+        if (schemeSplit < 0) return false
+        val afterScheme = schemeSplit + 3
+        val pathStart = url.indexOf('/', afterScheme).let { if (it < 0) url.length else it }
+        val host = url.substring(afterScheme, pathStart).lowercase()
+        if (!host.endsWith("nga.cn")) return false
+        val path = if (pathStart < url.length) url.substring(pathStart).lowercase() else ""
+        // 表情 / 头像本身很小，不必也不一定有 thumb
+        if (path.contains("/post/smile/") || path.contains("/avatars/")) return false
+        return true
     }
 }

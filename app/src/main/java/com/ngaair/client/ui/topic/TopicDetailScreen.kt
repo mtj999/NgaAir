@@ -5,13 +5,9 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -66,15 +61,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -84,10 +82,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -96,16 +90,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.abs
-import kotlin.math.roundToInt
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import coil.imageLoader
 import com.ngaair.client.NgaAirApp
 import com.ngaair.client.R
+import com.ngaair.client.ui.common.rememberSizedImageRequest
 import com.ngaair.client.data.NgaUrls
 import com.ngaair.client.data.editor.PostEditorAction
 import com.ngaair.client.data.editor.PostEditorTarget
@@ -186,11 +179,13 @@ fun TopicDetailScreen(
             initialValue = NgaAirApp.instance.sessionRepository.session.value,
         )
     val listState = rememberLazyListState()
-    // 左滑引用进行中关掉列表滚动（Compose 列表互斥，不是位移兜底）
-    var listScrollEnabled by remember { mutableStateOf(true) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    // 离开详情丢解码图缓存，避免连开几帖后 Coil 常驻抬运存
+    DisposableEffect(Unit) {
+        onDispose { context.imageLoader.memoryCache?.clear() }
+    }
     var editorTarget by remember { mutableStateOf<PostEditorTarget?>(null) }
     var giftTarget by remember { mutableStateOf<TopicFloor?>(null) }
     var showFavorPick by remember { mutableStateOf(false) }
@@ -490,7 +485,6 @@ fun TopicDetailScreen(
                         }
                         LazyColumn(
                             state = listState,
-                            userScrollEnabled = listScrollEnabled,
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(
                                 horizontal = 0.dp,
@@ -541,9 +535,6 @@ fun TopicDetailScreen(
                                             floor.authorId == session.uid,
                                         fontScale = fontScale,
                                         replyEnabled = !state.locked,
-                                        onQuoteSwipeActiveChange = { active ->
-                                            listScrollEnabled = !active
-                                        },
                                         contentActions = PostContentActions(
                                             onTid = { t -> onOpenTopic(t, "", "", 1) },
                                             onPid = { t, p, _ ->
@@ -855,6 +846,7 @@ private fun TextStyle.scaled(scale: Float): TextStyle {
     return copy(fontSize = fontSize * scale, lineHeight = lineHeight * scale)
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun FloorRow(
     tid: String,
@@ -875,8 +867,6 @@ internal fun FloorRow(
     onReport: () -> Unit,
     onCommentPid: (String) -> Unit,
     replyEnabled: Boolean = true,
-    /** 左滑引用锁定/结束时回调，供外层关开 LazyColumn.userScrollEnabled。 */
-    onQuoteSwipeActiveChange: (Boolean) -> Unit = {},
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     var showRawDebug by remember { mutableStateOf(false) }
@@ -892,120 +882,51 @@ internal fun FloorRow(
     val device = parsePostClientDevice(floor.fromClient)
     val showPunishStub = floor.punished && !punishRevealed
     val density = LocalDensity.current
-    val swipeScope = rememberCoroutineScope()
-    // 跟手用 FloatState（pointer 受限协程里不能 Animatable.snapTo）；松手再动画回弹
-    var offsetX by remember(floor.pid, floor.lou) { mutableFloatStateOf(0f) }
-    val swipeThresholdPx = with(density) { 72.dp.toPx() }
-    val swipeMaxPx = with(density) { 100.dp.toPx() }
-    val edgeExcludePx = with(density) { 25.dp.toPx() }
-    // 手指从右往左滑：楼层左移，右侧露出「引用」
-    val revealQuote = offsetX < -8f
+    val quoteThresholdPx = with(density) { 45.dp.toPx() }
+    // 官方行级侧滑：左滑露出引用；confirm 后回弹，不真删除行
+    val dismissState = rememberSwipeToDismissBoxState(
+        positionalThreshold = { quoteThresholdPx },
+        confirmValueChange = { value ->
+            if (value == SwipeToDismissBoxValue.EndToStart && replyEnabled) {
+                onQuote()
+            }
+            false
+        },
+    )
+    val revealQuote =
+        dismissState.dismissDirection == SwipeToDismissBoxValue.EndToStart
 
-    Box(modifier = Modifier.fillMaxWidth()) {
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .background(MaterialTheme.ngaExtra.cardFill),
-            contentAlignment = Alignment.CenterEnd,
-        ) {
-            Text(
-                text = if (replyEnabled) "引用" else "已锁",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = if (revealQuote) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.ngaExtra.tertiaryLabel
-                },
-                modifier = Modifier.padding(end = 20.dp),
-            )
-        }
+    SwipeToDismissBox(
+        state = dismissState,
+        modifier = Modifier.fillMaxWidth(),
+        enableDismissFromStartToEnd = false,
+        enableDismissFromEndToStart = true,
+        backgroundContent = {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.ngaExtra.cardFill),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                Text(
+                    text = if (replyEnabled) "引用" else "已锁",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (revealQuote) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.ngaExtra.tertiaryLabel
+                    },
+                    modifier = Modifier.padding(end = 20.dp),
+                )
+            }
+        },
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .offset { IntOffset(offsetX.roundToInt(), 0) }
                 .background(MaterialTheme.colorScheme.background)
-                .pointerInput(
-                    floor.pid,
-                    replyEnabled,
-                    swipeThresholdPx,
-                    swipeMaxPx,
-                    edgeExcludePx,
-                ) {
-                    // 左滑引用 ↔ 上下滚：谁先过 touchSlop 谁独占；边缘留给系统返回
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        val x = down.position.x
-                        if (x < edgeExcludePx || x > size.width - edgeExcludePx) {
-                            return@awaitEachGesture
-                        }
-                        val touchSlop = viewConfiguration.touchSlop
-                        var acceptedLeft = false
-                        // 方向未定不 consume，列表仍可竖滑
-                        while (!acceptedLeft) {
-                            val event = awaitPointerEvent(PointerEventPass.Main)
-                            val change = event.changes.firstOrNull { it.id == down.id }
-                                ?: return@awaitEachGesture
-                            if (change.changedToUpIgnoreConsumed()) return@awaitEachGesture
-                            if (event.changes.count { it.pressed } > 1) return@awaitEachGesture
-                            val total = change.position - down.position
-                            val ax = abs(total.x)
-                            val ay = abs(total.y)
-                            when {
-                                ay >= touchSlop && ay > ax -> {
-                                    // 上下滚先成立，本手势放弃
-                                    return@awaitEachGesture
-                                }
-                                ax >= touchSlop && total.x < 0f && ax >= ay -> {
-                                    change.consume()
-                                    acceptedLeft = true
-                                    offsetX = total.x.coerceIn(-swipeMaxPx, 0f)
-                                }
-                                ax >= touchSlop && total.x >= 0f && ax >= ay -> {
-                                    // 右滑不接
-                                    return@awaitEachGesture
-                                }
-                            }
-                        }
-                        // 左滑锁定：关列表滚动；后续在 Initial 通道消费，列表收不到这次滑动
-                        onQuoteSwipeActiveChange(true)
-                        var cancelled = false
-                        try {
-                            while (true) {
-                                val event = awaitPointerEvent(PointerEventPass.Initial)
-                                val change = event.changes.firstOrNull { it.id == down.id }
-                                    ?: break
-                                if (change.changedToUpIgnoreConsumed()) break
-                                if (event.changes.count { it.pressed } > 1) {
-                                    cancelled = true
-                                }
-                                val dx = change.positionChange().x
-                                change.consume()
-                                if (!cancelled) {
-                                    offsetX = (offsetX + dx).coerceIn(-swipeMaxPx, 0f)
-                                }
-                            }
-                        } finally {
-                            onQuoteSwipeActiveChange(false)
-                        }
-                        val end = offsetX
-                        val trigger = !cancelled &&
-                            end <= -swipeThresholdPx &&
-                            replyEnabled
-                        if (trigger) {
-                            swipeScope.launch { onQuote() }
-                        }
-                        if (end != 0f) {
-                            swipeScope.launch {
-                                val anim = Animatable(end)
-                                anim.animateTo(0f, tween(160)) {
-                                    offsetX = value
-                                }
-                            }
-                        }
-                    }
-                }
-                // 菜单只走底栏 ⋮，去掉整层长按，避免和竖滑/左滑抢手势
+                // 菜单只走底栏 ⋮，去掉整层长按
                 .padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 5.dp),
         ) {
         val showFloorAvatar by NgaAirApp.instance.settingsRepository.showPostAvatarStickers
@@ -1017,7 +938,10 @@ internal fun FloorRow(
             verticalAlignment = Alignment.Top,
         ) {
             if (showFloorAvatar) {
-                Avatar(floor = floor, size = (35f * fontScale).dp, onClick = onOpenUser)
+                // 仅头像下移，昵称/时间行不动
+                Box(Modifier.padding(top = 3.dp)) {
+                    Avatar(floor = floor, size = (30f * fontScale).dp, onClick = onOpenUser)
+                }
                 Spacer(Modifier.width(10.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -1531,7 +1455,7 @@ private fun ReportFloorDialog(
 @Composable
 private fun Avatar(
     floor: TopicFloor,
-    size: Dp = 35.dp,
+    size: Dp = 30.dp,
     onClick: () -> Unit = {},
 ) {
     val placeholder = painterResource(R.drawable.default_avatar)
@@ -1544,7 +1468,7 @@ private fun Avatar(
     ) {
         if (floor.avatarUrl.isNotBlank()) {
             AsyncImage(
-                model = floor.avatarUrl,
+                model = rememberSizedImageRequest(floor.avatarUrl, size, maxPx = 192),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 placeholder = placeholder,

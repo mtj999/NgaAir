@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.ngaair.client.data.topic.GiftApi
 import com.ngaair.client.data.topic.GiftItem
+import com.ngaair.client.ui.common.rememberSizedImageRequest
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -200,7 +201,7 @@ private fun GiftCell(
                 else -> "https://img4.nga.cn/ngabbs/items/${gift.icon.trimStart('/')}"
             }
             AsyncImage(
-                model = iconUrl,
+                model = rememberSizedImageRequest(iconUrl, 40.dp, maxPx = 160),
                 contentDescription = gift.name,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(40.dp),

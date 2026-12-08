@@ -71,6 +71,7 @@ import com.ngaair.client.data.editor.UploadedAttachment
 import com.ngaair.client.data.topic.PostContentParser
 import com.ngaair.client.ui.common.NgaDropdownMenu
 import com.ngaair.client.ui.common.NgaDropdownMenuItem
+import com.ngaair.client.ui.common.rememberSizedImageRequest
 import com.ngaair.client.ui.theme.NgaCardShape
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -675,7 +676,7 @@ private fun StickerPanel(onPick: (StickerCatalog.Sticker) -> Unit) {
         ) {
             items(stickers, key = { "${it.family}:${it.name}" }) { sticker ->
                 AsyncImage(
-                    model = sticker.previewUrl,
+                    model = rememberSizedImageRequest(sticker.previewUrl, 44.dp, maxPx = 192),
                     contentDescription = sticker.name,
                     modifier = Modifier
                         .size(44.dp)

@@ -4,6 +4,14 @@
 
 **非官方项目**，与 NGA / 178 无隶属关系。
 
+## 截图
+
+![截图1](docs/screenshots/1.jpg)
+![截图2](docs/screenshots/2.jpg)
+![截图3](docs/screenshots/3.jpg)
+![截图4](docs/screenshots/4.jpg)
+![截图5](docs/screenshots/5.jpg)
+
 ## 功能（起步）
 
 - 网页登录（Cookie 会话）

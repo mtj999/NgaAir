@@ -785,7 +785,7 @@ private fun TopicPreviewImages(urls: List<String>) {
                 model = ImageRequest.Builder(context)
                     .data(url)
                     .crossfade(false)
-                    .size(320)
+                    .size(256)
                     .build(),
                 contentDescription = null,
             ) {

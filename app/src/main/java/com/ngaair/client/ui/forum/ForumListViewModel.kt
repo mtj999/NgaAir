@@ -136,6 +136,15 @@ class ForumListViewModel(
                 }
             }
         }
+        // 登录同步收藏后补缺图（只下本地没有的）；落盘后 revision 推界面换掉占位
+        viewModelScope.launch {
+            repo.favorites.collect { favs ->
+                val urls = favs.mapNotNull { it.iconUrl?.takeIf(String::isNotBlank) }
+                if (urls.isNotEmpty()) {
+                    NgaAirApp.instance.forumIconStore.prefetchMissing(urls)
+                }
+            }
+        }
     }
 
     private var refreshJob: Job? = null

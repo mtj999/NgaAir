@@ -304,7 +304,7 @@ fun ForumListScreen(
 
 /**
  * 版块图标：只读本地 `files/forum_icons`；没有就占位。
- * 缺图下载只发生在手动刷新（[ForumListViewModel.refresh]），打开/返回社区不打网。
+ * 缺图下载由收藏同步 / 手动刷新触发预取，打开社区本身不主动打网。
  * [decodeDp] 控制 Coil 解码边长，避免原图进内存。
  */
 @Composable
@@ -331,7 +331,9 @@ internal fun ForumIconImage(
     }
 
     val store = NgaAirApp.instance.forumIconStore
-    val localFile = remember(url) { store.localFile(url) }
+    // 预取落盘后 revision 变，重读本地，避免一直卡占位
+    val revision by store.revision.collectAsStateWithLifecycle(initialValue = 0)
+    val localFile = remember(url, revision) { store.localFile(url) }
     val decodePx = with(LocalDensity.current) {
         decodeDp.dp.roundToPx().coerceIn(32, 96)
     }
