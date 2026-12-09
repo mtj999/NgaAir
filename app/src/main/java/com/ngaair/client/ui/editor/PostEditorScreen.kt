@@ -1,6 +1,7 @@
 package com.ngaair.client.ui.editor
 
 import android.net.Uri
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -11,10 +12,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -23,7 +25,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
@@ -32,13 +34,11 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScrollableTabRow
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,7 +47,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,8 +70,11 @@ import com.ngaair.client.data.editor.UploadedAttachment
 import com.ngaair.client.data.topic.PostContentParser
 import com.ngaair.client.ui.common.NgaDropdownMenu
 import com.ngaair.client.ui.common.NgaDropdownMenuItem
+import com.ngaair.client.ui.common.NgaScaffoldContentWindowInsets
+import com.ngaair.client.ui.common.NgaTopAppBar
 import com.ngaair.client.ui.common.rememberSizedImageRequest
 import com.ngaair.client.ui.theme.NgaCardShape
+import com.ngaair.client.ui.theme.ngaExtra
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -99,9 +101,9 @@ private val FONT_SIZES = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PostEditorSheet(
+fun PostEditorScreen(
     target: PostEditorTarget,
-    onDismiss: () -> Unit,
+    onBack: () -> Unit,
     onSubmitted: (tid: String?) -> Unit,
     api: PostEditorApi = remember { PostEditorApi() },
 ) {
@@ -130,42 +132,25 @@ fun PostEditorSheet(
     val canAnonymous = target.action != PostEditorAction.MODIFY
     var prepareWait by remember { mutableStateOf<CompletableDeferred<Unit>?>(null) }
     var confirmClose by remember { mutableStateOf(false) }
-    var allowHide by remember { mutableStateOf(false) }
 
     val hasUnsentContent =
         attachments.isNotEmpty() ||
             subject.text.trim() != baselineSubject.trim() ||
             body.text.trim() != baselineBody.trim()
-    val hasUnsentState = rememberUpdatedState(hasUnsentContent)
-    val sendingState = rememberUpdatedState(sending)
-    val allowHideState = rememberUpdatedState(allowHide)
 
-    val sheetState = rememberModalBottomSheetState(
-        skipPartiallyExpanded = true,
-        confirmValueChange = { next ->
-            if (
-                next == SheetValue.Hidden &&
-                !allowHideState.value &&
-                hasUnsentState.value &&
-                !sendingState.value
-            ) {
-                confirmClose = true
-                false
-            } else {
-                true
-            }
-        },
-    )
+    val titleText = when (target.action) {
+        PostEditorAction.NEW -> "发帖"
+        PostEditorAction.REPLY -> "回复"
+        PostEditorAction.QUOTE -> "引用回复"
+        PostEditorAction.MODIFY -> "编辑本楼"
+    }
 
-    /** 先收键盘再 hide；hide 失败也照样回调，避免成功后卡在半开。 */
-    suspend fun dismissSheet(afterHide: () -> Unit = onDismiss) {
-        allowHide = true
+    fun leave(after: () -> Unit = onBack) {
         confirmClose = false
         showStickers = false
         focusManager.clearFocus(force = true)
         keyboardController?.hide()
-        runCatching { sheetState.hide() }
-        afterHide()
+        after()
     }
 
     fun requestClose() {
@@ -173,9 +158,11 @@ fun PostEditorSheet(
         if (hasUnsentContent) {
             confirmClose = true
         } else {
-            scope.launch { dismissSheet() }
+            leave()
         }
     }
+
+    BackHandler(enabled = !sending) { requestClose() }
 
     suspend fun awaitPrepare() {
         prepareWait?.await()
@@ -271,7 +258,7 @@ fun PostEditorSheet(
                 TextButton(
                     onClick = {
                         confirmClose = false
-                        scope.launch { dismissSheet() }
+                        leave()
                     },
                 ) { Text("关闭") }
             },
@@ -281,148 +268,160 @@ fun PostEditorSheet(
         )
     }
 
-    ModalBottomSheet(
-        onDismissRequest = { requestClose() },
-        sheetState = sheetState,
-        dragHandle = {},
-        contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
-        containerColor = MaterialTheme.colorScheme.surface,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(top = 4.dp, bottom = 16.dp),
-        ) {
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = when (target.action) {
-                        PostEditorAction.NEW -> "发帖"
-                        PostEditorAction.REPLY -> "回复"
-                        PostEditorAction.QUOTE -> "引用回复"
-                        PostEditorAction.MODIFY -> "编辑本楼"
-                    },
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.align(Alignment.CenterStart),
-                )
-                if (canAnonymous) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .clickable { anonymous = !anonymous }
-                            .padding(horizontal = 4.dp),
-                    ) {
-                        Checkbox(
-                            checked = anonymous,
-                            onCheckedChange = { anonymous = it },
-                        )
-                        Text(
-                            text = "匿名",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = if (anonymous) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
-                        )
+    Scaffold(
+        contentWindowInsets = NgaScaffoldContentWindowInsets,
+        topBar = {
+            NgaTopAppBar(
+                title = {
+                    Text(
+                        text = titleText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = { requestClose() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
                     }
-                }
-                IconButton(
-                    onClick = { requestClose() },
-                    modifier = Modifier.align(Alignment.CenterEnd),
-                ) {
-                    Icon(Icons.Outlined.Close, contentDescription = "关闭")
-                }
-            }
-
-            if (error != null) {
-                Text(
-                    text = error.orEmpty(),
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(bottom = 8.dp),
-                )
-            }
-
-            EditorContextBanner(target = target)
-
-            if (loading) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(180.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    CircularProgressIndicator()
-                }
-                return@Column
-            }
-
-            if (target.action == PostEditorAction.NEW) {
-                BasicTextField(
-                    value = subject,
-                    onValueChange = { subject = it },
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.titleMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface,
-                    ),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    decorationBox = { inner ->
-                        Box {
-                            if (subject.text.isEmpty()) {
-                                Text(
-                                    "标题",
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
-                                )
-                            }
-                            inner()
-                        }
-                    },
-                )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-            }
-
-            BasicTextField(
-                value = body,
-                onValueChange = { body = it },
-                textStyle = MaterialTheme.typography.bodyLarge.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 160.dp, max = 360.dp)
-                    .padding(vertical = 12.dp),
-                decorationBox = { inner ->
-                    Box {
-                        if (body.text.isEmpty()) {
+                },
+                actions = {
+                    if (canAnonymous) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clickable { anonymous = !anonymous }
+                                .padding(end = 4.dp),
+                        ) {
+                            Checkbox(
+                                checked = anonymous,
+                                onCheckedChange = { anonymous = it },
+                            )
                             Text(
-                                text = when (target.action) {
-                                    PostEditorAction.QUOTE -> "写引用后的回复…"
-                                    PostEditorAction.REPLY -> "写回复…"
-                                    else -> "说点什么…"
+                                text = "匿名",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = if (anonymous) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
                                 },
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                             )
                         }
-                        inner()
                     }
                 },
             )
+        },
+        containerColor = MaterialTheme.colorScheme.surface,
+    ) { padding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .imePadding(),
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+            ) {
+                if (error != null) {
+                    Text(
+                        text = error.orEmpty(),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                    )
+                }
 
+                EditorContextBanner(target = target)
+
+                if (loading) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                } else {
+                    if (target.action == PostEditorAction.NEW) {
+                        BasicTextField(
+                            value = subject,
+                            onValueChange = { subject = it },
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.titleMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                            ),
+                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            decorationBox = { inner ->
+                                Box {
+                                    if (subject.text.isEmpty()) {
+                                        Text(
+                                            "标题",
+                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                                        )
+                                    }
+                                    inner()
+                                }
+                            },
+                        )
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                    }
+
+                    // 铺满剩余编辑区：触控面就是整块空白，点哪儿都能聚焦出输入法
+                    BasicTextField(
+                        value = body,
+                        onValueChange = { body = it },
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(
+                            color = MaterialTheme.colorScheme.onSurface,
+                        ),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .padding(vertical = 12.dp),
+                        decorationBox = { inner ->
+                            Box(Modifier.fillMaxSize()) {
+                                if (body.text.isEmpty()) {
+                                    Text(
+                                        text = when (target.action) {
+                                            PostEditorAction.QUOTE -> "写引用后的回复…"
+                                            PostEditorAction.REPLY -> "写回复…"
+                                            else -> "说点什么…"
+                                        },
+                                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                                    )
+                                }
+                                inner()
+                            }
+                        },
+                    )
+                }
+            }
+
+            if (showStickers) {
+                StickerPanel(
+                    onPick = { sticker ->
+                        body = insertAtCursor(body, sticker.bbCode)
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
+
+            // 先铺 cardFill 到屏底，再只给按钮垫导航条；避免底栏下露出一条 surface 白边
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.ngaExtra.cardFill)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
                 EditorToolbar(
                     uploading = uploading,
@@ -458,7 +457,7 @@ fun PostEditorSheet(
                                     fidOverride = fid,
                                     anonymous = canAnonymous && anonymous,
                                 )
-                                dismissSheet { onSubmitted(result.tid) }
+                                leave { onSubmitted(result.tid) }
                             } catch (e: Exception) {
                                 error = e.message ?: "发送失败"
                             } finally {
@@ -476,15 +475,6 @@ fun PostEditorSheet(
                         Text("发送")
                     }
                 }
-            }
-
-            if (showStickers) {
-                Spacer(Modifier.height(8.dp))
-                StickerPanel(
-                    onPick = { sticker ->
-                        body = insertAtCursor(body, sticker.bbCode)
-                    },
-                )
             }
         }
     }
@@ -641,11 +631,14 @@ private fun ToolbarTextAction(
 }
 
 @Composable
-private fun StickerPanel(onPick: (StickerCatalog.Sticker) -> Unit) {
+private fun StickerPanel(
+    onPick: (StickerCatalog.Sticker) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var tab by remember { mutableIntStateOf(0) }
     val families = StickerCatalog.families
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(220.dp)
             .clip(RoundedCornerShape(12.dp))
@@ -698,7 +691,7 @@ private fun EditorContextBanner(target: PostEditorTarget) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 8.dp)
+            .padding(top = 8.dp, bottom = 8.dp)
             .clip(NgaCardShape)
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
             .padding(horizontal = 12.dp, vertical = 10.dp),

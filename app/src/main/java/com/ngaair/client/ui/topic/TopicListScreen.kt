@@ -103,7 +103,6 @@ import com.ngaair.client.ui.common.PageJumpBar
 import com.ngaair.client.ui.common.PageJumpBarStyle
 import com.ngaair.client.ui.common.ReadingFontScaleSheet
 import com.ngaair.client.ui.common.ngaClickable
-import com.ngaair.client.ui.editor.PostEditorSheet
 import com.ngaair.client.ui.theme.NgaDimens
 import com.ngaair.client.ui.theme.ngaExtra
 import com.ngaair.client.ui.util.displayAuthorName
@@ -124,6 +123,10 @@ fun TopicListScreen(
     onOpenHistory: () -> Unit,
     onOpenSubforum: (Forum) -> Unit,
     onOpenTopicById: (String) -> Unit = {},
+    onOpenEditor: (PostEditorTarget) -> Unit = {},
+    postEditorSubmitted: Boolean = false,
+    postEditorNewTid: String? = null,
+    onPostEditorResultConsumed: () -> Unit = {},
     hasMessageUnread: Boolean = false,
     viewModel: TopicListViewModel = viewModel(
         key = forum.key,
@@ -144,7 +147,6 @@ fun TopicListScreen(
         )
     var menuOpen by remember { mutableStateOf(false) }
     var showFontSheet by remember { mutableStateOf(false) }
-    var showEditor by remember { mutableStateOf(false) }
     var showSubforums by remember { mutableStateOf(false) }
     var showForumInfo by remember { mutableStateOf(false) }
     // 进帖再返回时保留列表滚动位置，避免又滚回页顶
@@ -274,7 +276,13 @@ fun TopicListScreen(
                                                     snackbar.showSnackbar("请先登录")
                                                     onNeedLogin()
                                                 } else {
-                                                    showEditor = true
+                                                    onOpenEditor(
+                                                        PostEditorTarget(
+                                                            action = PostEditorAction.NEW,
+                                                            fid = forum.fid.orEmpty(),
+                                                            stid = forum.stid.orEmpty(),
+                                                        ),
+                                                    )
                                                 }
                                             }
                                         },
@@ -533,28 +541,20 @@ fun TopicListScreen(
         )
     }
 
-    if (showEditor) {
-        PostEditorSheet(
-            target = PostEditorTarget(
-                action = PostEditorAction.NEW,
-                fid = forum.fid.orEmpty(),
-                stid = forum.stid.orEmpty(),
-            ),
-            onDismiss = { showEditor = false },
-            onSubmitted = { newTid ->
-                showEditor = false
-                viewModel.refresh()
-                scope.launch { snackbar.showSnackbar("发帖成功") }
-                if (!newTid.isNullOrBlank()) {
-                    onTopicClick(
-                        TopicSummary(
-                            tid = newTid,
-                            title = "新帖",
-                        ),
-                    )
-                }
-            },
-        )
+    LaunchedEffect(postEditorSubmitted) {
+        if (!postEditorSubmitted) return@LaunchedEffect
+        val newTid = postEditorNewTid
+        onPostEditorResultConsumed()
+        viewModel.refresh()
+        snackbar.showSnackbar("发帖成功")
+        if (!newTid.isNullOrBlank()) {
+            onTopicClick(
+                TopicSummary(
+                    tid = newTid,
+                    title = "新帖",
+                ),
+            )
+        }
     }
 }
 

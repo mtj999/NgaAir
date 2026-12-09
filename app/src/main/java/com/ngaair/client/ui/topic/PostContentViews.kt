@@ -204,7 +204,7 @@ private fun PostContentBlockView(
         }
         is ContentBlock.Image -> {
             // 关「帖内自动加载图片」时只有占位文字，不建 AsyncImage → 不下载。
-            // 开启或点加载：NGA 图床走 .thumb.jpg；点开大图仍用原 URL。
+            // 开启或点加载：先 .thumb.jpg；点一次换原图撑大（只拉点中的那张）；再点进查看器。
             val boxAlign = when (contentAlign) {
                 ContentAlign.Center -> Alignment.Center
                 ContentAlign.Right -> Alignment.CenterEnd
@@ -215,6 +215,7 @@ private fun PostContentBlockView(
                     initialValue = NgaAirApp.instance.settingsRepository.autoLoadPostImages.value,
                 )
             var loadNow by remember(block.url) { mutableStateOf(false) }
+            var expanded by remember(block.url) { mutableStateOf(false) }
             val shouldLoad = autoLoad || loadNow
             val thumbUrl = remember(block.url) { NgaUrls.toThumbJpg(block.url) }
             BoxWithConstraints(
@@ -244,24 +245,31 @@ private fun PostContentBlockView(
                 } else {
                     val context = LocalContext.current
                     val density = LocalDensity.current
-                    val usingThumb = thumbUrl != block.url
-                    // thumb 约 320 宽；外链无 thumb 仍按屏宽解码
+                    val displayUrl = if (expanded) block.url else thumbUrl
+                    val usingThumb = !expanded && thumbUrl != block.url
+                    // thumb 约 320 宽；撑大 / 外链按屏宽解码
                     val decodePx = with(density) {
                         val cap = if (usingThumb) 480 else 1080
                         maxWidth.roundToPx().coerceIn(160, cap)
                     }
                     AsyncImage(
                         model = ImageRequest.Builder(context)
-                            .data(thumbUrl)
+                            .data(displayUrl)
                             .size(decodePx)
                             .crossfade(false)
                             .build(),
                         contentDescription = "图片",
                         contentScale = ContentScale.Fit,
                         modifier = Modifier
-                            .widthIn(max = maxWidth)
+                            .then(
+                                if (expanded) Modifier.fillMaxWidth()
+                                else Modifier.widthIn(max = maxWidth),
+                            )
                             .clip(RoundedCornerShape(4.dp))
-                            .clickable { onImageClick(block.url) },
+                            .clickable {
+                                if (!expanded) expanded = true
+                                else onImageClick(block.url)
+                            },
                     )
                 }
             }
@@ -1144,7 +1152,11 @@ private fun ZoomableGalleryImage(
                     },
                 )
             }
-            .transformable(state = transformState),
+            // 未放大时不消费单指拖，交给 HorizontalPager 左右翻页
+            .transformable(
+                state = transformState,
+                canPan = { scale > 1.05f },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         AsyncImage(

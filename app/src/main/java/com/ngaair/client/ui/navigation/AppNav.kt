@@ -9,7 +9,9 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -22,8 +24,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.ngaair.client.data.editor.PostEditorPending
 import com.ngaair.client.data.forum.Forum
 import com.ngaair.client.data.topic.TopicWarmup
+import com.ngaair.client.ui.editor.PostEditorScreen
 import com.ngaair.client.ui.forum.EditForumFavoritesScreen
 import com.ngaair.client.ui.history.BrowseHistoryScreen
 import com.ngaair.client.ui.login.LoginScreen
@@ -50,6 +54,9 @@ import java.net.URLDecoder
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 
+private const val KEY_POST_EDITOR_DONE = "post_editor_done"
+private const val KEY_POST_EDITOR_TID = "post_editor_tid"
+
 object Routes {
     const val MAIN = "main"
     const val SETTINGS = "settings"
@@ -57,6 +64,7 @@ object Routes {
     const val LOGIN = "login"
     const val TOPIC_LIST = "topic_list"
     const val TOPIC_DETAIL = "topic_detail"
+    const val POST_EDITOR = "post_editor"
     const val REPLY_CHAIN = "reply_chain"
     const val SYSTEM_MESSAGES = "system_messages"
     const val PRIVATE_MESSAGES = "private_messages"
@@ -396,6 +404,10 @@ fun AppNav() {
             val fid = entry.arguments?.getString("fid").orEmpty().takeIf { it.isNotBlank() }
             val stid = entry.arguments?.getString("stid").orEmpty().takeIf { it.isNotBlank() }
             val forum = Forum(fid = fid, stid = stid, name = name.ifBlank { "版块" })
+            val editorDone by entry.savedStateHandle
+                .getStateFlow(KEY_POST_EDITOR_DONE, false)
+                .collectAsStateWithLifecycle()
+            val editorTid = entry.savedStateHandle.get<String>(KEY_POST_EDITOR_TID)
             TopicListScreen(
                 forum = forum,
                 onBack = { navController.popBackStack() },
@@ -429,6 +441,16 @@ fun AppNav() {
                         title = "版头",
                         headerOnly = true,
                     )
+                },
+                onOpenEditor = { target ->
+                    PostEditorPending.offer(target)
+                    navController.navigate(Routes.POST_EDITOR)
+                },
+                postEditorSubmitted = editorDone,
+                postEditorNewTid = editorTid,
+                onPostEditorResultConsumed = {
+                    entry.savedStateHandle[KEY_POST_EDITOR_DONE] = false
+                    entry.savedStateHandle.remove<String>(KEY_POST_EDITOR_TID)
                 },
                 hasMessageUnread = messageState.hasAnyUnread,
             )
@@ -465,6 +487,9 @@ fun AppNav() {
             val page = entry.arguments?.getInt("page") ?: 1
             val headerOnly = entry.arguments?.getBoolean("headerOnly") ?: false
             val pidOnly = entry.arguments?.getBoolean("pidOnly") ?: false
+            val editorDone by entry.savedStateHandle
+                .getStateFlow(KEY_POST_EDITOR_DONE, false)
+                .collectAsStateWithLifecycle()
             TopicDetailScreen(
                 tid = tid,
                 title = title.ifBlank { "帖子" },
@@ -505,7 +530,38 @@ fun AppNav() {
                         replyChainRoute(chainTid, chainPid, chainSourcePid, chainTitle),
                     )
                 },
+                onOpenEditor = { target ->
+                    PostEditorPending.offer(target)
+                    navController.navigate(Routes.POST_EDITOR)
+                },
+                postEditorSubmitted = editorDone,
+                onPostEditorResultConsumed = {
+                    entry.savedStateHandle[KEY_POST_EDITOR_DONE] = false
+                    entry.savedStateHandle.remove<String>(KEY_POST_EDITOR_TID)
+                },
             )
+        }
+        composable(Routes.POST_EDITOR) {
+            val target = remember { PostEditorPending.take() }
+            if (target == null) {
+                LaunchedEffect(Unit) { navController.popBackStack() }
+            } else {
+                PostEditorScreen(
+                    target = target,
+                    onBack = { navController.popBackStack() },
+                    onSubmitted = { newTid ->
+                        navController.previousBackStackEntry?.savedStateHandle?.set(
+                            KEY_POST_EDITOR_TID,
+                            newTid.orEmpty(),
+                        )
+                        navController.previousBackStackEntry?.savedStateHandle?.set(
+                            KEY_POST_EDITOR_DONE,
+                            true,
+                        )
+                        navController.popBackStack()
+                    },
+                )
+            }
         }
         composable(
             route = "${Routes.REPLY_CHAIN}?tid={tid}&pid={pid}&sourcePid={sourcePid}&title={title}",

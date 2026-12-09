@@ -126,7 +126,6 @@ import com.ngaair.client.ui.common.NgaTopAppBar
 import com.ngaair.client.ui.common.PageJumpBar
 import com.ngaair.client.ui.common.PageJumpBarStyle
 import com.ngaair.client.ui.common.ngaFilledFieldColors
-import com.ngaair.client.ui.editor.PostEditorSheet
 import com.ngaair.client.ui.theme.NgaCardShape
 import com.ngaair.client.ui.theme.NgaDimens
 import com.ngaair.client.ui.theme.ngaExtra
@@ -151,6 +150,9 @@ fun TopicDetailScreen(
     /** pid=本楼；sourcePid=被回复原楼（可空，仅本楼）。 */
     onOpenReplyChain: (tid: String, pid: String, sourcePid: String, title: String) -> Unit =
         { _, _, _, _ -> },
+    onOpenEditor: (PostEditorTarget) -> Unit = {},
+    postEditorSubmitted: Boolean = false,
+    onPostEditorResultConsumed: () -> Unit = {},
     anchorPid: String = "",
     anchorPage: Int = 1,
     /** 版头入口：只显示 0 楼。 */
@@ -186,7 +188,6 @@ fun TopicDetailScreen(
     DisposableEffect(Unit) {
         onDispose { context.imageLoader.memoryCache?.clear() }
     }
-    var editorTarget by remember { mutableStateOf<PostEditorTarget?>(null) }
     var giftTarget by remember { mutableStateOf<TopicFloor?>(null) }
     var showFavorPick by remember { mutableStateOf(false) }
     var showFontSheet by remember { mutableStateOf(false) }
@@ -264,8 +265,15 @@ fun TopicDetailScreen(
     fun openEditor(target: PostEditorTarget) {
         scope.launch {
             if (!ensureLoggedIn()) return@launch
-            editorTarget = target
+            onOpenEditor(target)
         }
+    }
+
+    LaunchedEffect(postEditorSubmitted) {
+        if (!postEditorSubmitted) return@LaunchedEffect
+        onPostEditorResultConsumed()
+        viewModel.refresh()
+        snackbar.showSnackbar("发送成功")
     }
 
     Scaffold(
@@ -686,18 +694,6 @@ fun TopicDetailScreen(
                 }
             }
         }
-    }
-
-    editorTarget?.let { target ->
-        PostEditorSheet(
-            target = target,
-            onDismiss = { editorTarget = null },
-            onSubmitted = {
-                editorTarget = null
-                viewModel.refresh()
-                scope.launch { snackbar.showSnackbar("发送成功") }
-            },
-        )
     }
 
     if (showFavorPick) {
