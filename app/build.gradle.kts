@@ -28,8 +28,8 @@ android {
         applicationId = "com.ngaair.client"
         minSdk = 26
         targetSdk = 36
-        versionCode = 100
-        versionName = "100"
+        versionCode = 101
+        versionName = "101"
     }
 
     signingConfigs {
