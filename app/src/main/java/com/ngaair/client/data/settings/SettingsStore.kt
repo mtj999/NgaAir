@@ -74,6 +74,8 @@ data class SettingsSnapshot(
     val lastCheckInAtMillis: Long,
     val lastCheckInMissionClaimed: Boolean,
     val crashReportEnabled: Boolean,
+    /** TEMP_DEBUG：楼层菜单「保存转码正文」；缺省关。 */
+    val contentRawDumpEnabled: Boolean,
     val readingFontScale: Float,
     val forumBrowseLayout: ForumBrowseLayout,
     val forumNavEnabledKeys: Set<String>,
@@ -98,6 +100,7 @@ class SettingsStore(context: Context) {
             lastCheckInAtMillis = prefs[KEY_LAST_CHECK_IN_AT] ?: 0L,
             lastCheckInMissionClaimed = prefs[KEY_LAST_CHECK_IN_MISSION] ?: false,
             crashReportEnabled = prefs[KEY_CRASH_REPORT] ?: false,
+            contentRawDumpEnabled = prefs[KEY_CONTENT_RAW_DUMP] ?: false,
             readingFontScale = ReadingFontScale.fromStorage(prefs[KEY_READING_FONT]),
             forumBrowseLayout = ForumBrowseLayout.fromStorage(prefs[KEY_FORUM_LAYOUT]),
             forumNavEnabledKeys = navEnabledFromPrefs(prefs),
@@ -155,6 +158,11 @@ class SettingsStore(context: Context) {
     /** 本地崩溃报告落盘；缺省关，不上网。 */
     val crashReportEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
         prefs[KEY_CRASH_REPORT] ?: false
+    }
+
+    /** TEMP_DEBUG：正文排查「保存转码正文」；缺省关，不上网。 */
+    val contentRawDumpEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
+        prefs[KEY_CONTENT_RAW_DUMP] ?: false
     }
 
     val readingFontScale: Flow<Float> = dataStore.data.map { prefs ->
@@ -244,6 +252,12 @@ class SettingsStore(context: Context) {
         }
     }
 
+    suspend fun setContentRawDumpEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[KEY_CONTENT_RAW_DUMP] = enabled
+        }
+    }
+
     suspend fun setReadingFontScale(scale: Float) {
         val value = ReadingFontScale.coerce(scale)
         dataStore.edit { prefs ->
@@ -305,6 +319,7 @@ class SettingsStore(context: Context) {
         private val KEY_LAST_CHECK_IN_AT = longPreferencesKey("last_check_in_at_millis")
         private val KEY_LAST_CHECK_IN_MISSION = booleanPreferencesKey("last_check_in_mission_claimed")
         private val KEY_CRASH_REPORT = booleanPreferencesKey("crash_report_enabled")
+        private val KEY_CONTENT_RAW_DUMP = booleanPreferencesKey("content_raw_dump_enabled")
         private val KEY_READING_FONT = stringPreferencesKey("reading_font_scale")
         private val KEY_FORUM_LAYOUT = stringPreferencesKey("forum_browse_layout")
         private val KEY_SHOW_RECENT_FORUMS = booleanPreferencesKey("show_recent_forums")

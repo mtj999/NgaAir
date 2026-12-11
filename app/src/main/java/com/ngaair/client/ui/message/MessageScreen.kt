@@ -61,9 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ngaair.client.data.message.InteractionItem
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.ngaair.client.ui.util.formatRelativeTime
 
 /** 互动列表首屏条数；点「加载更多」再露一批（get_all 已整箱到手，纯 UI 截断）。 */
 private const val INTERACTION_PAGE_SIZE = 30
@@ -426,15 +424,3 @@ private fun InteractionRow(
     }
 }
 
-private fun formatRelativeTime(epochSec: Long): String {
-    if (epochSec <= 0L) return ""
-    val now = System.currentTimeMillis() / 1000
-    val delta = now - epochSec
-    return when {
-        delta < 60 -> "刚刚"
-        delta < 3600 -> "${delta / 60} 分钟前"
-        delta < 86400 -> "${delta / 3600} 小时前"
-        delta < 86400 * 7 -> "${delta / 86400} 天前"
-        else -> SimpleDateFormat("MM-dd", Locale.CHINA).format(Date(epochSec * 1000))
-    }
-}

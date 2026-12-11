@@ -50,13 +50,10 @@ import com.ngaair.client.data.crash.CrashReportFile
 import com.ngaair.client.data.crash.CrashReportInstaller
 import com.ngaair.client.ui.theme.NgaDimens
 import com.ngaair.client.ui.theme.ngaExtra
+import com.ngaair.client.ui.util.formatYmdHms
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.TimeZone
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,6 +65,8 @@ fun PrivacyScreen(
     val crashStore = app.crashReportStore
     val enabled by settingsRepo.crashReportEnabled
         .collectAsStateWithLifecycle(initialValue = settingsRepo.crashReportEnabled.value)
+    val rawDumpEnabled by settingsRepo.contentRawDumpEnabled
+        .collectAsStateWithLifecycle(initialValue = settingsRepo.contentRawDumpEnabled.value)
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -146,7 +145,7 @@ fun PrivacyScreen(
 
             Spacer(Modifier.height(NgaDimens.sectionGap))
             Text(
-                text = "崩溃报告",
+                text = "排查工具",
                 style = MaterialTheme.typography.labelLarge,
                 color = extras.secondaryLabel,
                 modifier = Modifier.padding(
@@ -156,7 +155,7 @@ fun PrivacyScreen(
                 ),
             )
             Text(
-                text = "开启后，未捕获异常会写入本机文件，可手动分享。默认关闭，不会上传到任何服务器。",
+                text = "默认都关；只写本机、不上传。正文排查开后，楼层菜单会出现「保存转码正文」。",
                 style = MaterialTheme.typography.labelLarge,
                 color = extras.tertiaryLabel,
                 modifier = Modifier.padding(
@@ -166,6 +165,28 @@ fun PrivacyScreen(
                 ),
             )
             NgaFilledGroup {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = NgaDimens.groupRowMinHeight)
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = "正文排查（转码正文）",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(
+                        checked = rawDumpEnabled,
+                        onCheckedChange = { on ->
+                            scope.launch { settingsRepo.setContentRawDumpEnabled(on) }
+                        },
+                    )
+                }
+                NgaGroupDivider()
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -316,7 +337,7 @@ private fun ReportRow(
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = formatReportTime(item.modifiedAtMillis),
+                text = formatYmdHms(item.modifiedAtMillis),
                 style = MaterialTheme.typography.bodySmall,
                 color = extras.secondaryLabel,
             )
@@ -328,10 +349,3 @@ private fun ReportRow(
         )
     }
 }
-
-private val reportTimeFmt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.CHINA).apply {
-    timeZone = TimeZone.getTimeZone("Asia/Shanghai")
-}
-
-private fun formatReportTime(millis: Long): String =
-    reportTimeFmt.format(Date(millis))

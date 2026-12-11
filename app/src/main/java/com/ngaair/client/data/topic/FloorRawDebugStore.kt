@@ -7,10 +7,17 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * TEMP_DEBUG_RAW_DUMP — 临时排查用，正文稳定后整文件删除。
+ * TEMP_DEBUG_RAW_DUMP — 临时排查用；入口由隐私设置「正文排查」开关控制（默认关）。
  * 「保存转码正文」：每楼一份进子目录，并重写汇总.md；可连存多楼再一次排查。
  * 路径：…/files/转码正文/tid*_lou*_pid*.md + 汇总.md
- * 清理清单：本文件 + TopicDetailScreen 菜单/对话框 + !拉取转码正文.ps1 + D:\nga\转码正文\
+ *
+ * 作者说「不用转码正文了」时按标记删干净：
+ * - 本文件 FloorRawDebugStore.kt
+ * - TopicFloorViews 中 TEMP_DEBUG_RAW_DUMP 菜单/对话框
+ * - Settings 中 contentRawDumpEnabled + 隐私页开关
+ * - 根目录 !拉取转码正文.ps1
+ * - D:\nga\转码正文\、转码正文.md、post_raw_pull\（产物）
+ * 保留：post_corpus 语料单测、PostContentInspect（正式回归共用）
  */
 object FloorRawDebugStore {
 

@@ -92,14 +92,17 @@ class NgaAirApp : Application(), ImageLoaderFactory {
         blocklistStore = BlocklistStore(this)
         interactionReadStore = InteractionReadStore(this)
         crashReportStore = CrashReportStore(this)
-        CrashReportInstaller.installIfEnabled(crashReportStore, settingsRepository)
-        // 目录+收藏只读本地；与 Cookie 灌网并行，不堵在 ucp 昵称请求后
+        // 会话/设置/最近版块/目录：全部 IO 灌盘，主线程不 runBlocking；Activity 等 forumDiskReady
         appScope.launch {
             runCatching {
+                sessionRepository.syncFromDisk()
+                val settingsSnap = settingsRepository.syncFromDisk()
+                recentForumStore.hydrateFromDisk()
                 val snap = sessionRepository.session.value
                 forumRepository.warmFromDisk(
                     uid = if (snap.isLoggedIn) snap.uid else "",
                 )
+                CrashReportInstaller.apply(settingsSnap.crashReportEnabled, crashReportStore)
             }
             forumDiskReady.complete(Unit)
         }

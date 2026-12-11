@@ -10,10 +10,21 @@ import kotlinx.coroutines.withContext
 import okhttp3.Request
 import java.io.IOException
 
-/** 把网络图片写入系统相册（MediaStore），不预申请存储权限。 */
+/**
+ * 把网络图片写入系统相册（MediaStore）。
+ * 仅 Android 10+（API 29）：走 RELATIVE_PATH / IS_PENDING，无需存储权限。
+ * 更低版本直接失败并提示（本应用不申请 WRITE_EXTERNAL_STORAGE）。
+ */
 object ImageGallerySaver {
 
+    fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+
     suspend fun save(context: Context, url: String): Result<Unit> = withContext(Dispatchers.IO) {
+        if (!isSupported()) {
+            return@withContext Result.failure(
+                UnsupportedOperationException("保存图片需要 Android 10 及以上"),
+            )
+        }
         runCatching {
             val request = Request.Builder()
                 .url(url)
@@ -24,9 +35,8 @@ object ImageGallerySaver {
                 if (!response.isSuccessful) {
                     throw IOException("下载失败 HTTP ${response.code}")
                 }
-                val bytes = response.body?.bytes()
-                    ?: throw IOException("空响应")
-                val mime = response.body?.contentType()?.toString()
+                val body = response.body ?: throw IOException("空响应")
+                val mime = body.contentType()?.toString()
                     ?.substringBefore(';')
                     ?.trim()
                     ?.ifBlank { null }
@@ -35,22 +45,24 @@ object ImageGallerySaver {
                 val values = ContentValues().apply {
                     put(MediaStore.Images.Media.DISPLAY_NAME, name)
                     put(MediaStore.Images.Media.MIME_TYPE, mime)
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/NGA")
-                        put(MediaStore.Images.Media.IS_PENDING, 1)
-                    }
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/NGA")
+                    put(MediaStore.Images.Media.IS_PENDING, 1)
                 }
                 val resolver = context.contentResolver
                 val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
                     ?: throw IOException("无法创建相册条目")
-                resolver.openOutputStream(uri)?.use { out ->
-                    out.write(bytes)
-                    out.flush()
-                } ?: throw IOException("无法写入相册")
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                try {
+                    resolver.openOutputStream(uri)?.use { out ->
+                        body.byteStream().use { input -> input.copyTo(out) }
+                        out.flush()
+                    } ?: throw IOException("无法写入相册")
                     values.clear()
                     values.put(MediaStore.Images.Media.IS_PENDING, 0)
                     resolver.update(uri, values, null, null)
+                    Unit
+                } catch (e: Exception) {
+                    runCatching { resolver.delete(uri, null, null) }
+                    throw e
                 }
             }
         }

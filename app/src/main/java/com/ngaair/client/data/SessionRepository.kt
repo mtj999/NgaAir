@@ -9,8 +9,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.runBlocking
 
 /**
  * 登录会话门面：读状态、写入 WebView 拿到的 Cookie、多账号切换、退出清理。
@@ -21,24 +21,36 @@ class SessionRepository(context: Context) {
     private val profileApi = UserProfileApi()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    /** 一次读盘作种子，避免首帧 loggedIn=false 把本地收藏藏掉。 */
-    private val diskSeed: SessionDiskSnapshot = runBlocking(Dispatchers.IO) {
-        store.snapshot()
-    }
-
+    /**
+     * 首值用空快照；[syncFromDisk] 在 Application IO 协程里读盘并对齐 StateFlow。
+     * 主线程不再 runBlocking。
+     */
     val session: StateFlow<SessionSnapshot> = store.session.stateIn(
         scope,
         SharingStarted.Eagerly,
-        diskSeed.session,
+        SessionSnapshot(),
     )
     val accounts: StateFlow<List<SessionSnapshot>> = store.accounts.stateIn(
         scope,
         SharingStarted.Eagerly,
-        diskSeed.accounts,
+        emptyList(),
     )
 
+    /** 读盘并等到 StateFlow 已是盘上值（启动灌盘用）。 */
+    suspend fun syncFromDisk(): SessionDiskSnapshot {
+        val disk = store.snapshot()
+        session.first {
+            it.uid == disk.session.uid && it.cookieHeader == disk.session.cookieHeader
+        }
+        accounts.first { list ->
+            list.map { it.uid } == disk.accounts.map { it.uid }
+        }
+        return disk
+    }
+
     suspend fun restoreToHttp() {
-        val snap = session.value
+        // 直接读盘，不依赖 StateFlow 是否已对齐
+        val snap = store.snapshot().session
         if (snap.isLoggedIn) {
             NgaHttp.cookieJar.replaceFromHeader(snap.cookieHeader)
             // 旧版曾把 Cookie 编码名原样存进昵称；冷启动用 ucp 换成正式名

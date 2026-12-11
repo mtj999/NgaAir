@@ -4,22 +4,34 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ngaair.client.ui.navigation.AppNav
 import com.ngaair.client.ui.theme.NgaTheme
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // 首帧前等本地目录+收藏灌完（仅读盘，不联网），避免社区首页空→满跳变
-        runBlocking {
-            withTimeoutOrNull(2_000L) { NgaAirApp.instance.awaitForumDiskReady() }
-        }
         setContent {
+            // 本地盘（会话/设置/版块）在 IO 灌好后再进主导航，避免主线程 runBlocking
+            var diskReady by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                withTimeoutOrNull(2_000L) { NgaAirApp.instance.awaitForumDiskReady() }
+                diskReady = true
+            }
+            if (!diskReady) {
+                Box(Modifier.fillMaxSize())
+                return@setContent
+            }
             val settings = NgaAirApp.instance.settingsRepository
             val themeMode by settings.themeMode
                 .collectAsStateWithLifecycle(initialValue = settings.themeMode.value)

@@ -27,8 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ngaair.client.data.forum.Forum
@@ -228,17 +226,9 @@ private fun SubforumRow(
 
 @Composable
 private fun KindTag(isCollection: Boolean) {
-    // 护眼低饱和：子版块偏青灰，合集偏暖杏；深浅色各一套
-    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val fg: Color
-    val bg: Color
-    if (isCollection) {
-        fg = if (dark) Color(0xFFD2B48C) else Color(0xFF7A5C2E)
-        bg = if (dark) Color(0xFFD2B48C).copy(alpha = 0.16f) else Color(0xFFE8D4A8).copy(alpha = 0.55f)
-    } else {
-        fg = if (dark) Color(0xFF9BB8C4) else Color(0xFF3F6575)
-        bg = if (dark) Color(0xFF9BB8C4).copy(alpha = 0.16f) else Color(0xFFC5D9E3).copy(alpha = 0.55f)
-    }
+    val extra = MaterialTheme.ngaExtra
+    val fg = if (isCollection) extra.subforumCollectionFg else extra.subforumBoardFg
+    val bg = if (isCollection) extra.subforumCollectionBg else extra.subforumBoardBg
     Text(
         text = if (isCollection) "合集" else "子版块",
         style = MaterialTheme.typography.labelSmall,

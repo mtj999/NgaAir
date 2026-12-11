@@ -42,10 +42,8 @@ import com.ngaair.client.NgaAirApp
 import com.ngaair.client.data.SessionSnapshot
 import com.ngaair.client.ui.theme.NgaDimens
 import com.ngaair.client.ui.theme.ngaExtra
+import com.ngaair.client.ui.util.formatClockHms
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,7 +73,7 @@ fun CheckInScreen(
     }
     val signedToday = session.isLoggedIn && todayStamp.isNotEmpty() && stamp == todayStamp
     val timeText = if (signedToday && atMillis > 0L) {
-        formatCheckInTime(atMillis)
+        formatClockHms(atMillis)
     } else {
         "—"
     }
@@ -247,10 +245,3 @@ private fun StatusRow(
     }
 }
 
-private val checkInTimeFmt: DateTimeFormatter =
-    DateTimeFormatter.ofPattern("HH:mm:ss")
-
-private fun formatCheckInTime(millis: Long): String {
-    val zoned = Instant.ofEpochMilli(millis).atZone(ZoneId.of("Asia/Shanghai"))
-    return zoned.format(checkInTimeFmt)
-}

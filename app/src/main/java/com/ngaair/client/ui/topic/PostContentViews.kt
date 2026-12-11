@@ -612,7 +612,8 @@ private fun CollapseBlockView(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val collapseColor = MaterialTheme.colorScheme.onSurface
-                val chipBg = Color(0xFFE8C56A)
+                val chipBg = MaterialTheme.ngaExtra.collapseChipBg
+                val chipOn = MaterialTheme.ngaExtra.collapseChipOn
                 Box(
                     modifier = Modifier
                         .size(14.dp)
@@ -622,9 +623,8 @@ private fun CollapseBlockView(
                 ) {
                     Text(
                         text = if (expanded) "−" else "+",
-                        color = Color(0xFF5A4A10),
-                        fontSize = 11.sp,
-                        lineHeight = 11.sp,
+                        color = chipOn,
+                        style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Medium,
                     )
                 }
@@ -1014,168 +1014,6 @@ private fun InlineRichText(
         modifier = textModifier.fillMaxWidth(),
         onTextLayout = { layout = it },
     )
-}
-
-@Composable
-fun FullscreenImageGallery(
-    urls: List<String>,
-    startIndex: Int,
-    onDismiss: () -> Unit,
-) {
-    if (urls.isEmpty()) return
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val pagerState = rememberPagerState(
-        initialPage = startIndex.coerceIn(0, urls.lastIndex),
-        pageCount = { urls.size },
-    )
-    var saving by remember { mutableStateOf(false) }
-    var toast by remember { mutableStateOf<String?>(null) }
-    var pageScale by remember { mutableFloatStateOf(1f) }
-
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.94f)),
-        ) {
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize(),
-                userScrollEnabled = pageScale <= 1.05f,
-            ) { page ->
-                ZoomableGalleryImage(
-                    url = urls[page],
-                    onScaleChange = { if (page == pagerState.currentPage) pageScale = it },
-                    onDismiss = onDismiss,
-                )
-            }
-            Text(
-                text = "${pagerState.currentPage + 1} / ${urls.size}",
-                color = Color.White,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 16.dp),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Row(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                IconButton(
-                    onClick = {
-                        if (saving) return@IconButton
-                        val url = urls.getOrNull(pagerState.currentPage) ?: return@IconButton
-                        scope.launch {
-                            saving = true
-                            val result = ImageGallerySaver.save(context, url)
-                            saving = false
-                            toast = if (result.isSuccess) "已保存到相册" else {
-                                result.exceptionOrNull()?.message ?: "保存失败"
-                            }
-                        }
-                    },
-                    enabled = !saving,
-                ) {
-                    if (saving) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            color = Color.White,
-                            strokeWidth = 2.dp,
-                        )
-                    } else {
-                        Icon(Icons.Outlined.Download, contentDescription = "保存", tint = Color.White)
-                    }
-                }
-                IconButton(onClick = onDismiss) {
-                    Icon(Icons.Outlined.Close, contentDescription = "关闭", tint = Color.White)
-                }
-            }
-            toast?.let { msg ->
-                Text(
-                    text = msg,
-                    color = Color.White,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = 28.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color.Black.copy(alpha = 0.65f))
-                        .padding(horizontal = 14.dp, vertical = 8.dp)
-                        .clickable { toast = null },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ZoomableGalleryImage(
-    url: String,
-    onScaleChange: (Float) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    val context = LocalContext.current
-    var scale by remember(url) { mutableFloatStateOf(1f) }
-    var offset by remember(url) { mutableStateOf(Offset.Zero) }
-    val transformState = rememberTransformableState { zoomChange, panChange, _ ->
-        val next = (scale * zoomChange).coerceIn(1f, 5f)
-        scale = next
-        offset = if (next <= 1.01f) Offset.Zero else offset + panChange
-        onScaleChange(next)
-    }
-    val metrics = context.resources.displayMetrics
-    // 大图预览按屏宽；放大靠 graphicsLayer，不必按 2K 原图像素常驻
-    val decodePx = metrics.widthPixels.coerceIn(720, 1440)
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .pointerInput(url) {
-                detectTapGestures(
-                    onDoubleTap = {
-                        if (scale > 1.05f) {
-                            scale = 1f
-                            offset = Offset.Zero
-                            onScaleChange(1f)
-                        } else {
-                            scale = 2.5f
-                            onScaleChange(2.5f)
-                        }
-                    },
-                    onTap = {
-                        if (scale <= 1.05f) onDismiss()
-                    },
-                )
-            }
-            // 未放大时不消费单指拖，交给 HorizontalPager 左右翻页
-            .transformable(
-                state = transformState,
-                canPan = { scale > 1.05f },
-            ),
-        contentAlignment = Alignment.Center,
-    ) {
-        AsyncImage(
-            model = ImageRequest.Builder(context)
-                .data(url)
-                .size(decodePx)
-                .build(),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(12.dp)
-                .offset { IntOffset(offset.x.roundToInt(), offset.y.roundToInt()) }
-                .graphicsLayer(
-                    scaleX = scale,
-                    scaleY = scale,
-                ),
-        )
-    }
 }
 
 /**

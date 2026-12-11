@@ -1,16 +1,7 @@
-# Jsoup
--keep class org.jsoup.** { *; }
+# 仅抑制告警；OkHttp / Okio / Jsoup 依赖库自带 consumer ProGuard，勿整包 -keep
 -dontwarn org.jspecify.annotations.NullMarked
-
-# OkHttp / Okio
 -dontwarn okhttp3.**
 -dontwarn okio.**
--keep class okhttp3.** { *; }
--keep class okio.** { *; }
-
-# Coil
 -dontwarn coil.**
-
-# Compose / coroutines
 -dontwarn androidx.compose.**
 -dontwarn kotlinx.coroutines.**

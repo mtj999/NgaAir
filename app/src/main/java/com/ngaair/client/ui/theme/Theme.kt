@@ -39,6 +39,14 @@ data class NgaExtraColors(
     val titleGreen: Color,
     val titleOrange: Color,
     val titleSilver: Color,
+    /** 折叠块 +/- 芯片。 */
+    val collapseChipBg: Color,
+    val collapseChipOn: Color,
+    /** 子版面板：合集 / 子版块标签。 */
+    val subforumCollectionFg: Color,
+    val subforumCollectionBg: Color,
+    val subforumBoardFg: Color,
+    val subforumBoardBg: Color,
 )
 
 private val LightExtra = NgaExtraColors(
@@ -57,6 +65,12 @@ private val LightExtra = NgaExtraColors(
     titleGreen = TitleGreen,
     titleOrange = TitleOrange,
     titleSilver = TitleSilver,
+    collapseChipBg = LightCollapseChipBg,
+    collapseChipOn = LightCollapseChipOn,
+    subforumCollectionFg = LightSubforumCollectionFg,
+    subforumCollectionBg = LightSubforumCollectionBg,
+    subforumBoardFg = LightSubforumBoardFg,
+    subforumBoardBg = LightSubforumBoardBg,
 )
 
 private val ForumExtra = NgaExtraColors(
@@ -75,6 +89,12 @@ private val ForumExtra = NgaExtraColors(
     titleGreen = TitleGreen,
     titleOrange = TitleOrange,
     titleSilver = TitleSilver,
+    collapseChipBg = LightCollapseChipBg,
+    collapseChipOn = LightCollapseChipOn,
+    subforumCollectionFg = LightSubforumCollectionFg,
+    subforumCollectionBg = LightSubforumCollectionBg,
+    subforumBoardFg = LightSubforumBoardFg,
+    subforumBoardBg = LightSubforumBoardBg,
 )
 
 private val DarkExtra = NgaExtraColors(
@@ -93,6 +113,12 @@ private val DarkExtra = NgaExtraColors(
     titleGreen = TitleGreen,
     titleOrange = TitleOrange,
     titleSilver = TitleSilver,
+    collapseChipBg = DarkCollapseChipBg,
+    collapseChipOn = DarkCollapseChipOn,
+    subforumCollectionFg = DarkSubforumCollectionFg,
+    subforumCollectionBg = DarkSubforumCollectionBg,
+    subforumBoardFg = DarkSubforumBoardFg,
+    subforumBoardBg = DarkSubforumBoardBg,
 )
 
 val LocalNgaExtraColors = staticCompositionLocalOf { LightExtra }
@@ -105,14 +131,14 @@ val MaterialTheme.ngaExtra: NgaExtraColors
 private val LightColors = lightColorScheme(
     primary = BrandSeed,
     onPrimary = BrandOnSeed,
-    secondary = Color(0xFF4A6678),
-    onSecondary = Color(0xFFFFFFFF),
+    secondary = LightSecondary,
+    onSecondary = LightOnSecondary,
     background = LightBackground,
     onBackground = LightOnSurface,
     surface = LightSurface,
     onSurface = LightOnSurface,
     surfaceVariant = LightSurfaceVariant,
-    onSurfaceVariant = Color(0xFF3A3A3C),
+    onSurfaceVariant = LightOnSurfaceVariant,
     outline = LightOutline,
     // 未设时 DropdownMenu 等会落到 Material 默认紫灰底
     surfaceBright = LightSurface,
@@ -127,8 +153,8 @@ private val LightColors = lightColorScheme(
 private val ForumColors = lightColorScheme(
     primary = BrandSeed,
     onPrimary = BrandOnSeed,
-    secondary = Color(0xFF4A6678),
-    onSecondary = Color(0xFFFFFFFF),
+    secondary = LightSecondary,
+    onSecondary = LightOnSecondary,
     background = ForumBackground,
     onBackground = ForumOnSurface,
     surface = ForumSurface,
@@ -148,15 +174,15 @@ private val ForumColors = lightColorScheme(
 private val DarkColors = darkColorScheme(
     primary = BrandSeedDark,
     onPrimary = BrandOnSeedDark,
-    secondary = Color(0xFFA8C0D0),
-    onSecondary = Color(0xFF0F2A38),
+    secondary = DarkSecondary,
+    onSecondary = DarkOnSecondary,
     background = DarkBackground,
     onBackground = DarkOnSurface,
     surface = DarkSurface,
     onSurface = DarkOnSurface,
     surfaceVariant = DarkSurfaceVariant,
     onSurfaceVariant = DarkOnSurface,
-    outline = Color(0xFF38383A),
+    outline = DarkOutline,
     surfaceBright = DarkCardFill,
     surfaceDim = DarkBackground,
     surfaceContainerLowest = DarkBackground,

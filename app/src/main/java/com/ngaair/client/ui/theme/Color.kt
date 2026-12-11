@@ -72,3 +72,26 @@ val TitleBlue = Color(0xFF0080FF)
 val TitleGreen = Color(0xFF3D9F0E)
 val TitleOrange = Color(0xFFA06700)
 val TitleSilver = Color(0xFFCCCCCC)
+
+/** Material secondary / onSurfaceVariant（方案色，集中在此便于换肤）。 */
+val LightSecondary = Color(0xFF4A6678)
+val LightOnSecondary = Color(0xFFFFFFFF)
+val LightOnSurfaceVariant = Color(0xFF3A3A3C)
+val DarkSecondary = Color(0xFFA8C0D0)
+val DarkOnSecondary = Color(0xFF0F2A38)
+
+/** 折叠块 +/- 芯片（正文 UI，非 UBB 色名）。 */
+val LightCollapseChipBg = Color(0xFFE8C56A)
+val LightCollapseChipOn = Color(0xFF5A4A10)
+val DarkCollapseChipBg = Color(0xFFC4A04A)
+val DarkCollapseChipOn = Color(0xFFFFF3C4)
+
+/** 子版/合集标签：浅色与论坛黄共用一套；深色另套。 */
+val LightSubforumCollectionFg = Color(0xFF7A5C2E)
+val LightSubforumCollectionBg = Color(0xFFE8D4A8).copy(alpha = 0.55f)
+val LightSubforumBoardFg = Color(0xFF3F6575)
+val LightSubforumBoardBg = Color(0xFFC5D9E3).copy(alpha = 0.55f)
+val DarkSubforumCollectionFg = Color(0xFFD2B48C)
+val DarkSubforumCollectionBg = Color(0xFFD2B48C).copy(alpha = 0.16f)
+val DarkSubforumBoardFg = Color(0xFF9BB8C4)
+val DarkSubforumBoardBg = Color(0xFF9BB8C4).copy(alpha = 0.16f)

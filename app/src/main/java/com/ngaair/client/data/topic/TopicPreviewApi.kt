@@ -1,6 +1,7 @@
 package com.ngaair.client.data.topic
 
 import com.ngaair.client.data.NgaUrls
+import com.ngaair.client.data.media.ImagePath
 import com.ngaair.client.data.network.NgaHttp
 import com.ngaair.client.data.network.NgaJson
 import kotlinx.coroutines.Dispatchers
@@ -46,8 +47,6 @@ class TopicPreviewApi {
 
     companion object {
         private const val MAX_PREVIEW = 3
-        private val IMAGE_EXT = Regex("""\.(jpe?g|png|gif|webp)(\?.*)?$""", RegexOption.IGNORE_CASE)
-
         fun parseFirstFloorThumbs(raw: String, maxCount: Int = MAX_PREVIEW): List<String> {
             val root = runCatching { NgaJson.parseObject(raw) }.getOrNull() ?: return emptyList()
             if (NgaJson.firstErrorMessage(root) != null) return emptyList()
@@ -96,7 +95,7 @@ class TopicPreviewApi {
                 val item = attachs.optJSONObject(names.optString(i)) ?: continue
                 val path = item.optString("attachurl").trim()
                     .ifBlank { item.optString("url").trim() }
-                if (path.isBlank() || !IMAGE_EXT.containsMatchIn(path)) continue
+                if (!ImagePath.looksLikeImage(path)) continue
                 val full = resolveAttachUrl(path, attachBase) ?: continue
                 out += NgaUrls.toThumbJpg(full)
             }

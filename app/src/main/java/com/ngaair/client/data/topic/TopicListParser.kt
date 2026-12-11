@@ -5,6 +5,7 @@ import com.ngaair.client.data.HtmlEntities
 import com.ngaair.client.data.NgaUrls
 import com.ngaair.client.data.forum.Forum
 import com.ngaair.client.data.forum.ForumIcons
+import com.ngaair.client.data.media.ImagePath
 import com.ngaair.client.data.network.NgaJson
 import org.json.JSONArray
 import org.json.JSONObject
@@ -13,8 +14,6 @@ import org.json.JSONObject
 object TopicListParser {
 
     private const val MAX_PREVIEW = 3
-    private val IMAGE_EXT = Regex("""\.(jpe?g|png|gif|webp)(\?.*)?$""", RegexOption.IGNORE_CASE)
-
     private const val BIT_RED = 0x01
     private const val BIT_BLUE = 0x02
     private const val BIT_GREEN = 0x04
@@ -542,7 +541,7 @@ object TopicListParser {
             val item = attachs.optJSONObject(names.optString(i)) ?: continue
             val path = item.optString("attachurl").trim()
                 .ifBlank { item.optString("url").trim() }
-            if (path.isBlank() || !IMAGE_EXT.containsMatchIn(path)) continue
+            if (!ImagePath.looksLikeImage(path)) continue
             val full = resolveAttachUrl(path, attachBase) ?: continue
             out += NgaUrls.toThumbJpg(full)
         }

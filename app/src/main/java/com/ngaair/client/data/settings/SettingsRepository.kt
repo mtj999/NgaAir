@@ -6,8 +6,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -19,14 +19,12 @@ class SettingsRepository(
     private val store = SettingsStore(appContext)
 
     /**
-     * 首帧前同步读盘作种子（对齐开屏即本地态）。
-     * 若用假默认（如布局 LIST），网格用户会先闪列表再切网格，收藏区像在重排。
+     * 构造时用与空盘一致的默认值作 StateFlow 种子（主线程不 runBlocking）。
+     * 开屏前由 [syncFromDisk] 在 IO 对齐真值，避免主题/网格布局闪一下。
      */
-    private val seed: SettingsSnapshot = runBlocking(Dispatchers.IO) {
-        store.snapshot()
-    }
+    private val seed: SettingsSnapshot = EMPTY_DISK_DEFAULTS
 
-    /** Eager：进程内保留上次偏好；[seed] 保证首值即盘上真值。 */
+    /** Eager：进程内保留上次偏好；开屏门闩保证进 UI 前已 [syncFromDisk]。 */
     val themeMode: StateFlow<ThemeMode> = store.themeMode.stateIn(
         scope,
         SharingStarted.Eagerly,
@@ -77,6 +75,11 @@ class SettingsRepository(
         SharingStarted.Eagerly,
         seed.crashReportEnabled,
     )
+    val contentRawDumpEnabled: StateFlow<Boolean> = store.contentRawDumpEnabled.stateIn(
+        scope,
+        SharingStarted.Eagerly,
+        seed.contentRawDumpEnabled,
+    )
     val readingFontScale: StateFlow<Float> = store.readingFontScale.stateIn(
         scope,
         SharingStarted.Eagerly,
@@ -97,6 +100,36 @@ class SettingsRepository(
         SharingStarted.Eagerly,
         seed.forumNavCollapsedKeys,
     )
+
+    /** 读盘并等到关键 StateFlow 已是盘上值（启动灌盘用）。 */
+    suspend fun syncFromDisk(): SettingsSnapshot {
+        val disk = store.snapshot()
+        themeMode.first { it == disk.themeMode }
+        forumBrowseLayout.first { it == disk.forumBrowseLayout }
+        crashReportEnabled.first { it == disk.crashReportEnabled }
+        return disk
+    }
+
+    companion object {
+        /** 与 SettingsStore 空盘缺省一致，仅作对齐前的占位种子。 */
+        val EMPTY_DISK_DEFAULTS = SettingsSnapshot(
+            themeMode = ThemeMode.LIGHT,
+            showListImages = false,
+            autoLoadPostImages = true,
+            showPostAvatarStickers = true,
+            showForumShortcuts = false,
+            autoCheckInOnLaunch = true,
+            lastCheckInStamp = "",
+            lastCheckInAtMillis = 0L,
+            lastCheckInMissionClaimed = false,
+            crashReportEnabled = false,
+            contentRawDumpEnabled = false,
+            readingFontScale = ReadingFontScale.DEFAULT,
+            forumBrowseLayout = ForumBrowseLayout.GRID,
+            forumNavEnabledKeys = ForumNavKeys.DEFAULT_ENABLED,
+            forumNavCollapsedKeys = emptySet(),
+        )
+    }
 
     suspend fun setThemeMode(mode: ThemeMode) {
         store.setThemeMode(mode)
@@ -136,6 +169,10 @@ class SettingsRepository(
 
     suspend fun setCrashReportEnabled(enabled: Boolean) {
         store.setCrashReportEnabled(enabled)
+    }
+
+    suspend fun setContentRawDumpEnabled(enabled: Boolean) {
+        store.setContentRawDumpEnabled(enabled)
     }
 
     suspend fun setReadingFontScale(scale: Float) {

@@ -66,6 +66,7 @@ import com.ngaair.client.data.message.PrivateMessageDetail
 import com.ngaair.client.data.message.PrivateMessagePost
 import com.ngaair.client.data.topic.ContentBlock
 import com.ngaair.client.data.topic.PostContentParser
+import com.ngaair.client.ui.util.formatRelativeTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -391,7 +392,7 @@ private fun MessagePostRow(
                 Spacer(Modifier.width(8.dp))
             }
             Text(
-                text = formatMessageTime(post.timeSec),
+                text = formatRelativeTime(post.timeSec),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.ngaExtra.tertiaryLabel,
             )
