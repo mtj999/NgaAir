@@ -6,6 +6,11 @@
 
 **非官方项目**，与 NGA / 178 无隶属关系。
 
+## 反馈 / 赞助
+
+- 爱发电：https://ifdian.net/a/PremadeGroupBoard
+- 邮件：2579715@qq.com
+
 ## 截图
 
 <p>
